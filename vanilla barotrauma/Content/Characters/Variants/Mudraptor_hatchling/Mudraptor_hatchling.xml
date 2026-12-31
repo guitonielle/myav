@@ -1,0 +1,12 @@
+﻿<Charactervariant inherit="Mudraptor_unarmored" speciesname="Mudraptor_hatchling" speciestranslationoverride="Mudraptor" texture="Content/Characters/Variants/Mudraptor_hatchling/Mudraptorhatchling.png" eatingspeed="3">
+  <health vitality="60" usehealthwindow="False" poisonvulnerability="2"/>
+  <ragdoll scalemultiplier="0.5"/>
+  <attack damagemultiplier="0.25" rangemultiplier="0.5" impactmultiplier="0.25" />
+  <animations folder="Content/Characters/Variants/Mudraptor_hatchling/Animations/"/>
+  <ai combatstrength="95"/>
+  <inventory/>
+  <StatusEffect type="OnDeconstructed" target="Character">
+    <SpawnItem identifiers="monstermeat" spawnposition="ThisInventory" count="1" probability="1" />
+    <SpawnItem identifiers="alienblood" spawnposition="ThisInventory" count="1" probability="0.1" />
+  </StatusEffect>
+</Charactervariant>
