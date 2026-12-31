@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ContainerTags>
+  <!-- RecommendedAmount defaults to 0. WarnIfLess defaults to true. -->
+  <!-- tagname. and tagdescription. is automatically retrieved from localization, e.g. tagname.armcab and tagdescription.armcab with the option to inherit to avoid duplicates -->
+  <!-- SelectableInGameFor: comma-separated list of Submarine and/or Outpost, the categories where players can pick the tag in-game for containers on their own subs/outposts (only used for tags that are shown in the container UI). Empty or missing means not selectable. ShowInContainerUI defaults to true. -->
+  
+  <!-- Submarine-->
+  <ContainerTag identifier="armcab" category="Submarine" RecommendedAmount="1" WarnIfLess="true" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="batterycellrecharger" category="Submarine" RecommendedAmount="1" />
+  <ContainerTag identifier="crewcab" category="Submarine" RecommendedAmount="1" WarnIfLess="false" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="divingcab" category="Submarine" RecommendedAmount="1" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="divingsuitcontainer" category="Submarine" RecommendedAmount="4" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="engcab" category="Submarine" RecommendedAmount="1" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="extinguisherholder" category="Submarine" RecommendedAmount="1" />
+  <ContainerTag identifier="medcab" category="Submarine" RecommendedAmount="1" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="oxygengenerator" category="Submarine" RecommendedAmount="1" />
+  <ContainerTag identifier="plantcontainer" category="Submarine" SelectableInGameFor="Outpost,Submarine" />
+  <ContainerTag identifier="reactorcab" category="Submarine" RecommendedAmount="1" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="secarmcab" category="Submarine" RecommendedAmount="1" WarnIfLess="false" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="storagecab" category="Submarine" RecommendedAmount="1" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="supplycab" category="Submarine" RecommendedAmount="3" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="toxcab" category="Submarine" RecommendedAmount="1" WarnIfLess="false" SelectableInGameFor="Outpost,Submarine" />
+  <ContainerTag identifier="mineralcab" category="Submarine" RecommendedAmount="1" WarnIfLess="false" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="medfabcab" category="Submarine" RecommendedAmount="1" WarnIfLess="false" SelectableInGameFor="Submarine" />
+  <ContainerTag identifier="respawncontainer" category="Submarine" />
+
+  <!-- Abandoned Outposts -->
+  <ContainerTag identifier="abandonedarmcab" category="AbandonedOutpost" nameidentifier="armcab" suffix="abandoned" />
+  <ContainerTag identifier="abandonedcrewcab" category="AbandonedOutpost" nameidentifier="crewcab" suffix="abandoned" />
+  <ContainerTag identifier="abandonedengcab" category="AbandonedOutpost" nameidentifier="engcab" suffix="abandoned" />
+  <ContainerTag identifier="abandonedmedcab" category="AbandonedOutpost" nameidentifier="medcab" suffix="abandoned" />
+  <ContainerTag identifier="abandonedreactorcab" category="AbandonedOutpost" nameidentifier="reactorcab" suffix="abandoned" />
+  <ContainerTag identifier="abandonedsecarmcab" category="AbandonedOutpost" nameidentifier="secarmcab" suffix="abandoned" />
+  <ContainerTag identifier="abandonedstoragecab" category="AbandonedOutpost" nameidentifier="storagecab" suffix="abandoned" />
+  <ContainerTag identifier="abandonedtoxcab" category="AbandonedOutpost" nameidentifier="toxcab" suffix="abandoned" />
+
+  <!-- Wrecks -->
+  <ContainerTag identifier="wreckarmcab" category="Wreck" nameidentifier="armcab" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wreckcrewcab" category="Wreck" nameidentifier="crewcab" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wreckdivingcab" category="Wreck" nameidentifier="divingcab" suffix="wreck" RecommendedAmount="1"  />
+  <ContainerTag identifier="wreckdivingsuitcontainer" category="Wreck" nameidentifier="divingsuitcontainer" suffix="wreck" RecommendedAmount="2" />
+  <ContainerTag identifier="wreckengcab" category="Wreck" nameidentifier="engcab" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wreckextinguisherholder" category="Wreck" nameidentifier="extinguisherholder" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wreckmedcab" category="Wreck" nameidentifier="medcab" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wreckreactorcab" category="Wreck" nameidentifier="reactorcab" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wrecksecarmcab" category="Wreck" nameidentifier="secarmcab" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wreckstoragecab" category="Wreck" nameidentifier="storagecab" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wrecksupplycab" category="Wreck" nameidentifier="supplycab" suffix="wreck" RecommendedAmount="3" WarnIfLess="false" />
+  <ContainerTag identifier="wrecktoxcab" category="Wreck" nameidentifier="toxcab" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wreckweaponholder" category="Wreck" nameidentifier="weaponholder" suffix="wreck" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="wreckcoilgunloader" category="Wreck" nameidentifier="coilgunloader" suffix="wreck" />
+  <ContainerTag identifier="wreckchaingunloader" category="Wreck" nameidentifier="chaingunloader" suffix="wreck" />
+  <ContainerTag identifier="wreckflakcannonloader" category="Wreck" nameidentifier="flakcannonloader" suffix="wreck" />
+  <ContainerTag identifier="wreckrailgunloader" category="Wreck" nameidentifier="railgunloader" suffix="wreck" />
+  
+  <!-- Beacon Station -->
+  <ContainerTag identifier="beaconengcab" category="BeaconStation" nameidentifier="engcab" suffix="beacon" RecommendedAmount="1" WarnIfLess="false" />
+  <ContainerTag identifier="beaconsupplycab" category="BeaconStation" nameidentifier="supplycab" suffix="beacon" RecommendedAmount="2" WarnIfLess="false" />
+  
+  <!-- Ruin -->
+  <ContainerTag identifier="ruinstorage" category="Ruins" ShowInContainerUI="false" />
+  <ContainerTag identifier="ruinstoragelarge" category="Ruins" ShowInContainerUI="false" />
+  <ContainerTag identifier="ruinstoragesmall" category="Ruins" ShowInContainerUI="false" />
+  <ContainerTag identifier="ruintreasure" category="Ruins" ShowInContainerUI="false" />
+  
+  <!-- Outposts -->
+  <ContainerTag identifier="outpostarmcab" category="Outpost" nameidentifier="armcab" suffix="outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outpostcrewcabinet" category="Outpost" nameidentifier="crewcab" suffix="outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outpostengcab" category="Outpost" nameidentifier="engcab" suffix="outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outpostmedcab" category="Outpost" nameidentifier="medcab" suffix="outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outpostmedcompartment" category="Outpost" nameidentifier="medcompartment" suffix="outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outpostsecarmcab" category="Outpost" nameidentifier="secarmcab" suffix="outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outpostsupplycab" category="Outpost" nameidentifier="supplycab" suffix="outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outposttrashcan" category="Outpost" nameidentifier="trashcan" suffix="outpost" />
+  <ContainerTag identifier="researchcontainer" category="Outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="fishcontainer" category="Outpost" SelectableInGameFor="Outpost,Submarine" />
+  <ContainerTag identifier="foodcontainer" category="Outpost" SelectableInGameFor="Outpost,Submarine" />
+  <ContainerTag identifier="harpoongunholder" category="Outpost" />
+  <!-- Mainly for player-owned outposts in the DLC -->
+  <ContainerTag identifier="outpostdivingcab" nameidentifier="divingcab" category="Outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outpostreactorcab" nameidentifier="reactorcab" category="Outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outpoststoragecab" nameidentifier="storagecab" category="Outpost" SelectableInGameFor="Outpost" />
+  <ContainerTag identifier="outpostmineralcab" nameidentifier="mineralcab" category="Outpost" SelectableInGameFor="Outpost" />
+  
+
+  <!-- EnemySubmarine -->
+  <ContainerTag identifier="piratedivingsuitcontainer" category="EnemySubmarine" nameidentifier="divingsuitcontainer" suffix="enemy" RecommendedAmount="5" />
+  <ContainerTag identifier="piratearmcab" category="EnemySubmarine" nameidentifier="armcab" suffix="enemy" RecommendedAmount="1" />
+  <ContainerTag identifier="piratecrewcab" category="EnemySubmarine" nameidentifier="crewcab" suffix="enemy" RecommendedAmount="1" />
+  <ContainerTag identifier="pirateengcab" category="EnemySubmarine" nameidentifier="engcab" suffix="enemy" RecommendedAmount="1" />
+  <ContainerTag identifier="piratemedcab" category="EnemySubmarine" nameidentifier="medcab" suffix="enemy" RecommendedAmount="1" />
+  <ContainerTag identifier="piratereactorcab" category="EnemySubmarine" nameidentifier="reactorcab" suffix="enemy" RecommendedAmount="1" />
+  <ContainerTag identifier="piratesecarmcab" category="EnemySubmarine" nameidentifier="secarmcab" suffix="enemy" />
+  <ContainerTag identifier="piratestoragecab" category="EnemySubmarine" nameidentifier="storagecab" suffix="enemy" />
+  <ContainerTag identifier="piratetoxcab" category="EnemySubmarine" nameidentifier="toxcab" suffix="enemy" />
+
+</ContainerTags>
