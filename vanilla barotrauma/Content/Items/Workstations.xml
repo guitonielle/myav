@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item name="" identifier="farmerworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation,farmingsupplies" scale="0.5" isshootable="true" spritecolor="175,175,175,255" GrabWhenSelected="true">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,0,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+    <ItemContainer hideitems="false" drawinventory="true" ItemsUseInventoryPlacement="true" capacity="1" slotsperrow="2" itempos="70,-138" iteminterval="250,0" canbeselected="true" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI" />
+      <SlotIcon slotindex="0" texture="Content/Items/Gardening/GrowablePlants_Temp.png" sourcerect="896,0,128,128" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/Items/Gardening/GrowablePlants_Temp.png" sourcerect="910,128,87,125" origin="0.5,0.5" />
+      <Containable items="wateringcan" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="fertilizer"  itempos="174,-62" />
+      </SubContainer>
+    </ItemContainer>
+  </Item>
+
+  <Item name="" identifier="doctorsworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,0,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5"/>
+  </Item>
+
+  <Item name="" identifier="mechanicsworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,336,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+
+  <Item name="" identifier="electriciansworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1200,0,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+
+  <Item name="" identifier="fisherworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,336,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+    <ItemContainer capacity="6" slotsperrow="3" canbeselected="true" msg="ItemMsgInteractSelect" SpawnWithId="harpoongun" SpawnWithIdOnce="true">
+      <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI" />
+      <Containable items="smallitem,mediumitem" />
+    </ItemContainer>
+  </Item>
+
+  <Item name="" identifier="divergathererworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <sprite texture="Content/Items/Workstations/workstations.png" sourcerect="416,672,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+    <ItemContainer capacity="6" slotsperrow="3" canbeselected="true" msg="ItemMsgInteractSelect" SpawnWithId="plasmacutter" SpawnWithIdOnce="true">
+      <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI" />
+      <Containable items="smallitem,mediumitem" />
+    </ItemContainer>
+  </Item>
+
+  <Item name="" identifier="minerworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation,mine" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <sprite texture="Content/Items/Workstations/workstations.png" sourcerect=" 1024,672,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+  
+  <Item name="" identifier="storefrontworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="848,672,160,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+
+  <Item name="" identifier="hrworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,336,160,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+
+  <Item name="" identifier="outpostmanagerworkstation" category="Misc" Tags="workstation,outpostmanagement" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="false">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1200,336,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+  
+  <Item name="" identifier="securityworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="848,336,160,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+
+  <Item name="" identifier="chefsworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="175,175,175,255" GrabWhenSelected="true">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="0,672,416,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+
+  <Item name="" identifier="submarinemerchantworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="175,175,175,255" GrabWhenSelected="true">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="848,0,160,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+  
+  <Item name="" identifier="submarineupgraderworkstation" descriptionidentifier="decorativeworkstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="175,175,175,255" GrabWhenSelected="true">
+    <Sprite texture="Content/Items/Workstations/workstations.png" sourcerect="1024,0,160,336" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+  </Item>
+</Items>

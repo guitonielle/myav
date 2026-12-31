@@ -1,0 +1,263 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item name="" identifier="woodenleg" scale="0.55" category="Equipment" tags="smallitem,prosthetic" description="" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="medcab" secondary="medcontainer,engcab,outpostcrewcabinet" />
+    <PreferredContainer secondary="abandonedmedcab,piratemedcab,wreckmedcab,outpostmedcab,researchcontainer" spawnprobability="0.02"/>
+    <Price baseprice="100">
+      <Price storeidentifier="merchantoutpost" minavailable="1" />
+      <Price storeidentifier="merchantcity" minavailable="1" />
+      <Price storeidentifier="merchantmilitary" minavailable="1" />
+      <Price storeidentifier="merchantmedical" minavailable="4" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="15">
+      <RequiredSkill identifier="medical" level="30" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,64,64,64" origin="0.5,0.5" />
+    <Sprite name="Wooden Leg" texture="Content/Items/Tools/tools.png" depth="0.5" sourcerect="160,256,32,112" origin="0.5,0.5" />
+    <Body radius="10" height="70" density="15" />
+    <Wearable limbtype="RightLeg" prostheticsLimbTypes="RightLeg,RightFoot" slots="Any,RightLegProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Wooden Leg Wearable Leg" texture="Content/Items/Tools/tools.png" limb="RightLeg" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" sourcerect="160,256,32,112" origin="0.5,0.5" depth="0.6" />
+      <sprite name="Wooden Leg Wearable Foot" texture="Content/Items/Tools/tools.png" limb="RightFoot" hidelimb="true" hideotherwearables="true" sourcerect="0,0,1,1" origin="0.5,0.5" />
+      <StatValue stattype="WalkingSpeed" value="-0.2" />
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+    <Wearable limbtype="LeftLeg" prostheticsLimbTypes="LeftLeg,LeftFoot" slots="Any,LeftLegProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Wooden Leg Wearable Leg" texture="Content/Items/Tools/tools.png" limb="LeftLeg" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" sourcerect="160,256,32,112" origin="0.5,0.5" depth="0.6" />
+      <sprite name="Wooden Leg Wearable Foot" texture="Content/Items/Tools/tools.png" limb="LeftFoot" hidelimb="true" hideotherwearables="true" sourcerect="0,0,1,1" origin="0.5,0.5" />
+      <StatValue stattype="WalkingSpeed" value="-0.2" />
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="hook" scale="0.55" category="Equipment" tags="smallitem,prosthetic" description="" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="medcab" secondary="medcontainer,engcab,outpostcrewcabinet" />
+    <PreferredContainer secondary="abandonedmedcab,piratemedcab,wreckmedcab,outpostmedcab,researchcontainer" spawnprobability="0.02"/>
+    <Price baseprice="90">
+      <Price storeidentifier="merchantoutpost" minavailable="1" />
+      <Price storeidentifier="merchantcity" minavailable="1" />
+      <Price storeidentifier="merchantmilitary" minavailable="1" />
+      <Price storeidentifier="merchantmedical" minavailable="4" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="15">
+      <RequiredSkill identifier="medical" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,64,64,64" origin="0.5,0.5" />
+    <Sprite name="Hook Leg" texture="Content/Items/Tools/tools.png" sourcerect="111,279,38,99" depth="0.6" origin="0.5,0.5" />
+    <Body radius="8" height="60" density="15" />
+    <Wearable limbtype="RightForearm" prostheticsLimbTypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Hook Wearable Hand" texture="Content/Items/Tools/tools.png" sourcerect="0,0,1,1" limb="RightHand" hidelimb="true" hideotherwearables="true" />
+      <sprite name="Hook Wearable Forearm" texture="Content/Items/Tools/tools.png" sourcerect="111,279,38,99" limb="RightForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.75" hideotherwearables="true" hidewearablesoftype="Item" origin="0.5,0.3" />
+      <StatValue stattype="AimWobble" value="0.5" />
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+    <Wearable limbtype="LeftForearm" prostheticsLimbTypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Hook Wearable Hand" texture="Content/Items/Tools/tools.png" sourcerect="0,0,1,1" limb="LeftHand" hidelimb="true" hideotherwearables="true" />
+      <sprite name="Hook Wearable Forearm" texture="Content/Items/Tools/tools.png" sourcerect="111,279,38,99" limb="LeftForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.75" hideotherwearables="true" hidewearablesoftype="Item" origin="0.5,0.3" />
+      <StatValue stattype="AimWobble" value="0.5" />
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="prostheticbasicleg" scale="0.55" category="Equipment" tags="smallitem,prosthetic" description="" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="medcab" secondary="medcontainer,engcab,outpostcrewcabinet" />
+    <PreferredContainer secondary="abandonedmedcab,piratemedcab,wreckmedcab,outpostmedcab,researchcontainer" spawnprobability="0.02" />
+    <Price baseprice="1000">
+      <Price storeidentifier="merchantmedical" minavailable="2" />
+      <Price storeidentifier="merchantcity" minavailable="4" />
+    </Price>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sheetelementsize="64,64" sheetindex="9,3" />
+    <Sprite name="Basic Prosthetic Leg" texture="Content/Items/Tools/tools.png" depth="0.6" sourcerect="456,250,50,128" origin="0.5,0.5" />
+    <Body radius="10" height="70" density="15" />
+    <Wearable limbtype="RightLeg" prostheticsLimbTypes="RightLeg,RightFoot" slots="Any,RightLegProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Basic Prosthetic Wearable Leg" texture="Content/Items/Tools/tools.png" limb="RightLeg" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" rotation="0" hideotherwearables="true" sourcerect="456,250,28,98" origin="0.4,0.6" depth="0.6" />
+      <sprite name="Basic Prosthetic Wearable Foot" texture="Content/Items/Tools/tools.png" limb="RightFoot" sound="footstep_armor_heavy" hidelimb="true" hideotherwearables="true" sourcerect="456,348,50,30" origin="0.4,0.4" scale="0.5" />
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+    <Wearable limbtype="LeftLeg" prostheticsLimbTypes="LeftLeg,LeftFoot" slots="Any,LeftLegProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Basic Prosthetic Wearable Leg" texture="Content/Items/Tools/tools.png" limb="LeftLeg" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" rotation="0" hideotherwearables="true" sourcerect="456,250,28,98" origin="0.4,0.6" depth="0.6" />
+      <sprite name="Basic Prosthetic Wearable Foot" texture="Content/Items/Tools/tools.png" limb="LeftFoot" sound="footstep_armor_heavy" hidelimb="true" hideotherwearables="true" sourcerect="456,348,50,30" origin="0.4,0.4" scale="0.5" />
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+  </Item>
+  <Item name="" identifier="prostheticbasicarm" scale="0.55" category="Equipment" tags="smallitem,prosthetic" description="" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="medcab" secondary="medcontainer,engcab,outpostcrewcabinet" />
+    <PreferredContainer secondary="abandonedmedcab,piratemedcab,wreckmedcab,outpostmedcab,researchcontainer" spawnprobability="0.02" />
+    <Price baseprice="1000">
+      <Price storeidentifier="merchantmedical" minavailable="2" />
+      <Price storeidentifier="merchantcity" minavailable="4" />
+    </Price>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sheetelementsize="64,64" sheetindex="8,3" />
+    <Sprite name="Basic Prosthetic Arm" texture="Content/Items/Tools/tools.png" sourcerect="209,262,27,88" depth="0.6" origin="0.5,0.5" />
+    <Body radius="8" height="60" density="15" />
+    <Wearable limbtype="RightForearm" prostheticsLimbTypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Basic Prosthetic Wearable Forearm" texture="Content/Items/Tools/tools.png" sourcerect="209,262,19,64" limb="RightForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.5,0.3" />
+      <sprite name="Basic Prosthetic Wearable Hand" texture="Content/Items/Tools/tools.png" sourcerect="210,326,26,24" limb="RightHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4, 0.3" depthLimb="RightForearm" />
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+    <Wearable limbtype="LeftForearm" prostheticsLimbTypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Basic Prosthetic Wearable Forearm" texture="Content/Items/Tools/tools.png" sourcerect="209,262,19,64" limb="LeftForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.5,0.3" />
+      <sprite name="Basic Prosthetic Wearable Hand" texture="Content/Items/Tools/tools.png" sourcerect="210,326,26,24" limb="LeftHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4, 0.3" depthLimb="LeftForearm"/>
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+  </Item>
+  <Item name="" identifier="prostheticbikehornarm" scale="0.55" category="Equipment" tags="smallitem,prosthetic" description="" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="medcab" secondary="medcontainer,engcab,outpostcrewcabinet" />
+    <PreferredContainer secondary="abandonedmedcab,piratemedcab,wreckmedcab,outpostmedcab,researchcontainer" spawnprobability="0.02"/>
+    <Price baseprice="80" sold="false">
+      <Price storeidentifier="merchantclown" minavailable="2" sold="true"/>
+    </Price>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sheetelementsize="64,64" sheetindex="10,3" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="250,278,19,89" depth="0.55" />
+    <Body radius="8" height="60" density="15" />
+    <Wearable limbtype="RightForearm" prostheticsLimbTypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Prosthetic Bike Horn Wearable Forearm" texture="Content/Items/Tools/tools.png" sourcerect="250,278,19,89" limb="RightForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.5,0.3" />
+      <sprite name="Prosthetic Bike Horn Wearable Hand" texture="Content/Items/Tools/tools.png" sourcerect="0,0,1,1" limb="RightHand" hidelimb="true" hideotherwearables="true" />
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+    <Wearable limbtype="LeftForearm" prostheticsLimbTypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect">
+      <sprite name="Prosthetic Bike Horn Wearable Forearm" texture="Content/Items/Tools/tools.png" sourcerect="250,278,19,89" limb="LeftForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.5,0.3" />
+      <sprite name="Prosthetic Bike Horn Wearable Hand" texture="Content/Items/Tools/tools.png" sourcerect="0,0,1,1" limb="LeftHand" hidelimb="true" hideotherwearables="true" />
+      <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" locked="true" drawinventory="false" showcontainedstateindicator="false" removecontaineditemsondeconstruct="true" SpawnWithIdOnce="true" spawnwithid="bikehorn" allowdraganddrop="false" allowswappingcontaineditems="false"/>
+    <SwappableProsthetic ForceMode="1" DrawActiveItem="false"/>
+  </Item>
+  
+  <Item name="" identifier="bonesaw" category="Medical"
+        tags="smallitem,medical,tool,mountableweapon"
+        cargocontaineridentifier="mediccrate"
+        Scale="0.5"
+        impactsoundtag="impact_metal_light"
+        RequireAimToUse="True"
+        UseInHealthInterface="True"
+        RequireAmputableLimb="True">
+
+    <PreferredContainer primary="medcab" secondary="medcontainer" />
+    <PreferredContainer primary="outpostmedcab" minamount="1" maxamount="2" spawnprobability="0.4" />
+    <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" minamount="0" maxamount="1" spawnprobability="0.2" />
+
+    <Price baseprice="120" minavailable="0">
+      <Price storeidentifier="merchantmedical" multiplier="0.9" minavailable="1" />
+      <Price storeidentifier="merchantoutpost" />
+      <Price storeidentifier="merchantcity" />
+    </Price>
+
+    <Fabricate suitablefabricators="medicalfabricator" requiredtime="20">
+      <RequiredSkill identifier="medical" level="35" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,256,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="288,257,112,32" depth="0.55" origin="0.4,0.5" />
+    <Body radius="10" width="60" density="15" />
+
+    <MeleeWeapon
+      slots="RightHand,LeftHand,Any"
+      controlpose="true"
+      aimpos="45,10"
+      handle1="-17,5"
+      handle2="-17,5"
+      holdangle="50"
+      reload="1"
+      range="100"
+      combatpriority="15"
+      msg="ItemMsgPickUpSelect">
+      <Attack structuredamage="3" itemdamage="3" targetimpulse="7">
+        <Affliction identifier="lacerations" strength="8" />
+        <StatusEffect type="OnUse" target="UseTarget">
+          <Conditional entitytype="eq Character" />
+          <Sound file="Content/Items/Weapons/Smack1.ogg" selectionmode="random" range="500" />
+          <Sound file="Content/Items/Weapons/Smack2.ogg" range="500" />
+        </StatusEffect>
+      </Attack>
+    </MeleeWeapon>
+
+    <ItemComponent>
+      <RequiredSkill identifier="medical" level="40" />
+
+      <!-- Accumulating this up to 100 will cause the target limb to sever -->
+      <StatusEffect type="OnTreatment" target="Limb" ignorefriendlyfirerestrictions="true">
+        <Affliction identifier="amputation" strength="8" />
+      </StatusEffect>
+
+      <!-- This is responsible for groans of pain and flinching etc. -->
+      <StatusEffect type="OnTreatment" target="UseTarget" comparison="and" ignorefriendlyfirerestrictions="true">
+        <Conditional IsIncapacitated="false" />
+        <Conditional stun="lt 10" />
+        <Conditional incrementalstun="lt 10" />
+        <Affliction identifier="amputationtrauma" strength="8" />
+      </StatusEffect>
+
+      <!-- Amputating the head will cause permanent loss of consciousness, but is an effective treatment against hallucinations -->
+      <StatusEffect type="OnTreatment" target="Limb" targetlimbs="Head" ignorefriendlyfirerestrictions="true">
+        <Affliction identifier="bleeding" strength="20" />
+      </StatusEffect>
+      <StatusEffect type="OnTreatment" target="Limb" targetlimbs="Head" comparison="and" ignorefriendlyfirerestrictions="true">
+        <Conditional IsIncapacitated="false" />
+        <Conditional stun="lt 10" />
+        <Conditional incrementalstun="lt 10" />
+        <Affliction identifier="amputationtrauma" strength="24" />
+      </StatusEffect>
+
+      <StatusEffect type="OnSuccess" target="Limb" ignorefriendlyfirerestrictions="true">
+        <Affliction identifier="bleeding" strength="1" />
+      </StatusEffect>
+
+      <StatusEffect type="OnFailure" target="Limb" ignorefriendlyfirerestrictions="true">
+        <Affliction identifier="bleeding" strength="8" />
+        <Affliction identifier="lacerations" strength="4" />
+      </StatusEffect>
+      <StatusEffect type="OnFailure" target="UseTarget" comparison="and" ignorefriendlyfirerestrictions="true">
+        <Conditional IsIncapacitated="false" />
+        <Conditional stun="lt 10" />
+        <Conditional incrementalstun="lt 10" />
+        <Affliction identifier="amputationtrauma" strength="8" />
+      </StatusEffect>
+
+      <StatusEffect type="OnTreatment" target="Limb">
+        <ParticleEmitter particle="bloodsplash" anglemin="0" anglemax="360" particleamount="6" velocitymin="50" velocitymax="200" scalemin="0.2" scalemax="0.5" />
+      </StatusEffect>
+
+      <!-- Add more lacerations in the beginning, so the AI counts the "treatment" as an attack ASAP. -->
+      <StatusEffect type="OnTreatment" target="Limb" ignorefriendlyfirerestrictions="true">
+        <Conditional amputation="lt 30" />
+        <Affliction identifier="lacerations" strength="6" />
+      </StatusEffect>
+      <StatusEffect type="OnTreatment" target="Limb" ignorefriendlyfirerestrictions="true">
+        <Conditional amputation="gte 30" />
+        <Affliction identifier="lacerations" strength="1" />
+      </StatusEffect>
+
+      <!-- The final strokes turn the amputation process from just damage to causing permanent disability, reflect that as
+           extra damage calculated to also make sure this counts as a crime big enough to warrant maximum punishment. -->
+      <StatusEffect type="OnTreatment" target="Limb" ignorefriendlyfirerestrictions="true">
+        <Conditional amputation="gte 90" />
+        <Affliction identifier="lacerations" strength="11" />
+        <Affliction identifier="bleeding" strength="11" />
+      </StatusEffect>
+
+      <StatusEffect type="OnTreatment" target="UseTarget">
+        <Sound file="Content/Items/Weapons/Smack1.ogg" selectionmode="random" range="400" volume="1.0" />
+        <Sound file="Content/Items/Weapons/Smack2.ogg" range="400" volume="1.0" />
+      </StatusEffect>
+
+    </ItemComponent>
+
+    <SkillRequirementHint identifier="medical" level="40" />
+  </Item>
+</Items>

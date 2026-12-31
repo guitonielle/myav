@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item name="" identifier="machinepistolblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="machinepistol" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="400" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true">
+        <Reputation faction="separatists" min="40"/>
+      </Price>
+      <Price storeidentifier="merchantcity" sold="true">
+        <Reputation faction="separatists" min="40"/>
+      </Price>
+      <Price storeidentifier="merchantmilitary" sold="true">
+        <Reputation faction="separatists" min="40"/>
+      </Price>
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <PreferredContainer secondary="abandonedengcab,pirateengcab,wreckengcab" amount="1" spawnprobability="0.03"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="machinepistol" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="rifleblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="rifle;riflebullet" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="400" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true">
+        <Reputation faction="coalition" min="40"/>
+      </Price>
+      <Price storeidentifier="merchantcity" sold="true">
+        <Reputation faction="coalition" min="40"/>
+      </Price>
+      <Price storeidentifier="merchantmilitary" sold="true">
+        <Reputation faction="coalition" min="40"/>
+      </Price>
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <PreferredContainer secondary="abandonedengcab,pirateengcab,wreckengcab" amount="1" spawnprobability="0.03"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="rifle,riflebullet" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="separatistexplosivesblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="molotovcoctail;dirtybomb" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="600" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true">
+        <Reputation faction="separatists" min="60"/>
+      </Price>
+      <Price storeidentifier="merchantcity" sold="true">
+        <Reputation faction="separatists" min="60"/>
+      </Price>
+      <Price storeidentifier="merchantmilitary" sold="true">
+        <Reputation faction="separatists" min="60"/>
+      </Price>
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="molotovcoctail,dirtybomb" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="hmgblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="hmg;hmgmagazine" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="800" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true">
+        <Reputation faction="coalition" min="80"/>
+      </Price>
+      <Price storeidentifier="merchantcity" sold="true">
+        <Reputation faction="coalition" min="80"/>
+      </Price>
+      <Price storeidentifier="merchantmilitary" sold="true">
+        <Reputation faction="coalition" min="80"/>
+      </Price>
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="hmg,hmgmagazine" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="scrapcannonblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="scrapcannon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="800" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true">
+        <Reputation faction="separatists" min="80"/>
+      </Price>
+      <Price storeidentifier="merchantcity" sold="true">
+        <Reputation faction="separatists" min="80"/>
+      </Price>
+      <Price storeidentifier="merchantmilitary" sold="true">
+        <Reputation faction="separatists" min="80"/>
+      </Price>
+      <Price storeidentifier="merchantmine" sold="true">
+        <Reputation faction="separatists" min="80"/>
+      </Price>
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="scrapcannon" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="advancedsyringegunblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="advancedsyringegun" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="400" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchanthusk" sold="true">
+        <Reputation faction="huskcult" min="40"/>
+      </Price>
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <PreferredContainer secondary="abandonedengcab,pirateengcab,wreckengcab" amount="1" spawnprobability="0.01"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="advancedsyringegun" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="advancedgenesplicerblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="advancedgenesplicer" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="800" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchanthusk" sold="true">
+        <Reputation faction="huskcult" min="80"/>
+      </Price>
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="advancedgenesplicer" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="clowncrateblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="clowncrate" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="400" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantclown" sold="true">
+        <Reputation faction="clowns" min="40"/>
+      </Price>
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <PreferredContainer secondary="abandonedengcab,pirateengcab,wreckengcab" amount="1" spawnprobability="0.01"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="clowncrate" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="cymbalsblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="cymbals" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="800" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantclown" sold="true">
+        <Reputation faction="clowns" min="80"/>
+      </Price>
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="cymbals" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="pulselaserammobox_emp_blueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="pulselaserammobox_emp" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="400" minavailable="1" maxavailable="1" minleveldifficulty="50" sold="false">
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="pulselaserammobox_emp" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+  <Item name="" identifier="pulselaserammobox_overcharge_blueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="pulselaserammobox_overcharge" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="600" minavailable="1" maxavailable="1" minleveldifficulty="50" sold="false">
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+    </Price>
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="pulselaserammobox_overcharge" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <!-- ****************************************************************************************************************************************************** -->
+  <!-- Alien blueprints -->
+  <!-- ****************************************************************************************************************************************************** -->
+  
+  <Item name="" identifier="alienblueprint" category="Misc" maxstacksize="8" maxstacksizecharacterinventory="1" tags="smallitem,researchmaterial" cargocontaineridentifier="metalcrate" description="" scale="0.5" impactsoundtag="impact_soft" hideinmenus="true">
+    <Price baseprice="2500" sold="false">
+      <Price storeidentifier="merchantoutpost" multiplier="0.85" />
+      <Price storeidentifier="merchantcity" />
+      <Price storeidentifier="merchantresearch" multiplier="2" />
+      <Price storeidentifier="merchantmilitary" multiplier="2 " />
+      <Price storeidentifier="merchantmine" multiplier="0.85" />
+    </Price>
+    <PreferredContainer primary="ruinstorage,ruinstoragesmall" amount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="ruinstoragelarge" amount="1" spawnprobability="0.04" />
+    <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.1" />
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <Deconstruct time="5" chooserandom="true" amount="1" requireddeconstructor="geneticresearchstation">
+      <Item identifier="alienphysicoriumammoblueprint" commonness="1" activatebuttontext="researchstation.research" infotext="researchstation.research.infotext" />
+      <Item identifier="aliengravityammoblueprint" commonness="1" activatebuttontext="researchstation.research" infotext="researchstation.research.infotext" />
+      <Item identifier="alienincendiumblueprint" commonness="1" activatebuttontext="researchstation.research" infotext="researchstation.research.infotext" />
+    </Deconstruct>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,640,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="2,1826,92,92" depth="0.6" origin="0.5,0.5" />
+    <Body radius="44" density="8" />
+    <Pickable slots="Any" />
+  </Item>
+
+  <Item name="" identifier="alienphysicoriumammoblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="alienspear;chaingunammoboxphysicorium;physicoriumammobox;flakcannonammoboxphysicorium;alienshell" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="5000" sold="false">
+      <Price storeidentifier="merchantoutpost" multiplier="0.85" />
+      <Price storeidentifier="merchantcity" />
+      <Price storeidentifier="merchantresearch" multiplier="2" sold="true" minavailable="0" maxavailable="1">
+        <Reputation faction="coalition" min="50"/>
+        <Reputation faction="separatists" min="50"/>
+      </Price>
+      <Price storeidentifier="merchantmilitary" multiplier="2 " />
+      <Price storeidentifier="merchantmine" multiplier="0.85" />
+    </Price>
+    <PreferredContainer primary="ruinstorage,ruinstoragesmall" amount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="ruinstoragelarge" amount="1" spawnprobability="0.04" />
+    <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.1" />
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,640,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="2,1826,92,92" depth="0.6" origin="0.5,0.5" />
+    <Body radius="44" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="alienspear,chaingunammoboxphysicorium,physicoriumammobox,flakcannonammoboxphysicorium,alienshell" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="aliengravityammoblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="flakcannonammoboxgravity;gravityshell" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="5000" sold="false">
+      <Price storeidentifier="merchantoutpost" multiplier="0.85" />
+      <Price storeidentifier="merchantcity" />
+      <Price storeidentifier="merchantresearch" multiplier="2" sold="true" minavailable="0" maxavailable="1">
+        <Reputation faction="coalition" min="50"/>
+        <Reputation faction="separatists" min="50"/>
+      </Price>
+      <Price storeidentifier="merchantmilitary" multiplier="2 " />
+      <Price storeidentifier="merchantmine" multiplier="0.85" />
+    </Price>
+    <PreferredContainer primary="ruinstorage,ruinstoragesmall" amount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="ruinstoragelarge" amount="1" spawnprobability="0.04" />
+    <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.1" />
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,640,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="2,1826,92,92" depth="0.6" origin="0.5,0.5" />
+    <Body radius="44" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="flakcannonammoboxgravity,gravityshell" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+  
+  <Item name="" identifier="alienincendiumblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="incendiumgrenade;incendiumfueltank;ic4block" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="5000" sold="false">
+      <Price storeidentifier="merchantoutpost" multiplier="0.85" />
+      <Price storeidentifier="merchantcity" />
+      <Price storeidentifier="merchantresearch" multiplier="2" sold="true" minavailable="0" maxavailable="1">
+        <Reputation faction="coalition" min="50"/>
+        <Reputation faction="separatists" min="50"/>
+      </Price>
+      <Price storeidentifier="merchantmilitary" multiplier="2 " />
+      <Price storeidentifier="merchantmine" multiplier="0.85" />
+    </Price>
+    <PreferredContainer primary="ruinstorage,ruinstoragesmall" amount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="ruinstoragelarge" amount="1" spawnprobability="0.04" />
+    <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.1" />
+    <PreferredContainer primary="engcab" secondary="locker"/>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,640,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="2,1826,92,92" depth="0.6" origin="0.5,0.5" />
+    <Body radius="44" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="incendiumgrenade,incendiumfueltank,ic4block" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+</Items>
