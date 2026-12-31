@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<backgroundcreatures>
+
+  <Irma speed ="200.0" wanderamount="3.0" wanderzamount="0.1" swarmmin="2" swarmmax="10" swarmradius="500" scale="0.25" commonness="10" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <Sprite texture="Content/BackgroundCreatures/bgFish1.png" sourcerect="0,0,256,171"/>
+  </Irma>
+  <!-- Legacy
+  <Fish2 speed="80.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="300" scale="0.5" commonness="10">
+    <Sprite texture="Content/BackgroundCreatures/bgFish1.png" sourcerect="2,2,228,134"/>
+  </Fish2>
+  <Fish3 speed="80.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="300" scale="0.5" commonness="10">
+    <Sprite texture="Content/BackgroundCreatures/bgFish1.png" sourcerect="289,8,201,141"/>
+  </Fish3>
+  <Fish4 speed="80.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="300" scale="0.5" commonness="10">
+    <Sprite texture="Content/BackgroundCreatures/bgFish1.png" sourcerect="5,184,249,135"/>
+  </Fish4>
+  <Fish5 speed="80.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="300" scale="0.5" commonness="10">
+    <Sprite texture="Content/BackgroundCreatures/bgFish1.png" sourcerect="303,168,168,152"/>
+  </Fish5>
+  -->
+  <Obsidianfish speed="20.0" wanderamount="0.05" wanderzamount="0.05" swarmmin="1" swarmmax="3" swarmradius="300" scale="0.35" commonness="0" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="coldcaverns" commonness="100" />
+    <overridecommonness leveltype="europanridge" commonness="60" />
+    <DeformableSprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="1,2,256,151" resolution="5,5">
+      <SpriteDeformation type="inflate" resolution="5,5" frequency="1" amplitude="0.5" scale="1" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+      <!-- inflate at the left side of the sprite, more vertically than horizontally-->
+      <SpriteDeformation type="custom" resolution="5,5" frequency="0.0" blendmode="multiply" row0="0,0 0,0 0,0 0,0 0,0" row1="0.5,1 0,0 0,0 0,0 0,0" row2="0.5,1 0,0 0,0 0,0 0,0" row3="0.5,1 0,0 0,0 0,0 0,0" row4="0.5,1 0,0 0,0 0,0 0,0" />
+    </DeformableSprite>
+  </Obsidianfish>
+  <Ferrulus speed="20.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="20" swarmradius="600" scale="0.35" commonness="0" disablerotation="true" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="coldcaverns" commonness="100" />
+    <overridecommonness leveltype="europanridge" commonness="40" />
+    <Sprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="263,2,152,160" origin="0.5,0.6" />
+  </Ferrulus>
+  <Decaporoid speed="30.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="5" swarmradius="300" disablerotation="true" scale="0.35" commonness="0" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="europanridge" commonness="100" />
+    <overridecommonness leveltype="coldcaverns" commonness="20" />
+    <DeformableSprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="689,289,152,280" origin="0.5,0.3" resolution="5,5">
+      <SpriteDeformation type="custom" resolution="5,5" frequency="2" amplitude="0.2" row0="0,0 0,0 0,0 0,0 0,0" row1="0,0 0,0 0,0 0,0 0,0" row2="0,0 0,0 0,0 0,0 0,0" row3="1,0 1,0 1,0 1,0 1,0" row4="2,0 2,0 2,0 2,0 2,0" />
+    </DeformableSprite>
+  </Decaporoid>
+  <Illusoroid speed="40.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="300" scale="0.35" disableflipping="true" commonness="0" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="europanridge" commonness="100" />
+    <overridecommonness leveltype="coldcaverns" commonness="40" />
+    <overridecommonness leveltype="theaphoticplateau" commonness="20" />
+    <DeformableSprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="759,7,240,254" resolution="5,5">
+      <SpriteDeformation type="inflate" resolution="5,5" frequency="2" scale="1" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+      <SpriteDeformation type="custom" resolution="5,5" frequency="0.0" blendmode="multiply" row0="0.5,1 0,0 0,0 0,0 0,0" row1="0.5,1 0,0 0,0 0,0 0,0" row2="0.5,1 0,0 0,0 0,0 0,0" row3="0.5,1 0,0 0,0 0,0 0,0" row4="0.5,1 0,0 0,0 0,0 0,0" />
+    </DeformableSprite>
+  </Illusoroid>
+  <Crawless speed="30.0" wanderamount="0.05" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="300" disablerotation="true" scale="0.35" commonness="0" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="europanridge" commonness="100" />
+    <overridecommonness leveltype="europanridge" commonness="60" />
+    <overridecommonness leveltype="theaphoticplateau" commonness="40" />
+    <DeformableSprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="3,162,144,255" origin="0.5,0.3" resolution="5,5">
+      <SpriteDeformation type="custom" resolution="5,5" frequency="2" amplitude="0.1" row0="0,0 0,0 0,0 0,0 0,0" row1="0,0 0,0 0,0 0,0 0,0" row2="0,0 0,0 0,0 0,0 0,0" row3="1,0 1,0 1,0 1,0 1,0" row4="2,0 2,0 2,0 2,0 2,0" />
+    </DeformableSprite>
+  </Crawless>
+  <Punkfish speed="30.0" wanderamount="0.05" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="300" scale="0.35" commonness="0" disablerotation="true" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="theaphoticplateau" commonness="100" />
+    <overridecommonness leveltype="europanridge" commonness="40" />
+    <overridecommonness leveltype="theaphoticplateau" commonness="20" />
+    <Sprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="347,184,180,203" origin="0.5,0.7" />
+  </Punkfish>
+  <!--Clampod speed="10.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="10" swarmradius="500" scale="0.35" commonness="0" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="hydrothermalwastes" commonness="100" />
+    <overridecommonness leveltype="thegreatsea" commonness="20" />
+    <Sprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="175,306,137,93" origin="0.5,0.5" />
+  </Clampod>-->
+  <Charyb speed="80.0" wanderamount="0.05" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="500" scale="0.35" commonness="0" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="thegreatsea" commonness="100" />
+    <overridecommonness leveltype="theaphoticplateau" commonness="20" />
+    <DeformableSprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="1,426,678,266" origin="0.5,0.5" resolution="5,2">
+      <!-- left side moves up, and strength follows a sine curve (making it move up and down) -->
+      <SpriteDeformation type="custom" resolution="5,2" amplitude="0.2" frequency="2" row0="0,2 0,1 0,0 0,-0.5 0,0" />
+    </DeformableSprite>
+  </Charyb>
+  <Devilstail speed="20.0" wanderamount="0.05" wanderzamount="0.1" swarmmin="1" swarmmax="10" swarmradius="500" scale="0.35" commonness="0" disablerotation="true" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="theaphoticplateau" commonness="100" />
+    <overridecommonness leveltype="europanridge" commonness="40" />
+    <overridecommonness leveltype="thegreatsea" commonness="20" />
+    <overridecommonness leveltype="hydrothermalwastes" commonness="20" />
+    <Sprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="177,166,132,137" origin="0.5,0.5" />
+  </Devilstail>
+  <Ashacle speed="80.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="300" scale="0.35" commonness="0" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="theaphoticplateau" commonness="100" />
+    <overridecommonness leveltype="thegreatsea" commonness="40" />
+    <overridecommonness leveltype="hydrothermalwastes" commonness="20" />
+    <DeformableSprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="535,172,127,126" origin="0.7,0.5" resolution="5,5">
+      <SpriteDeformation type="inflate" resolution="5,5" frequency="2" scale="1" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+      <SpriteDeformation type="custom" resolution="5,5" frequency="0.0" blendmode="multiply" row0="2,0.5 1,0.5 0,0 0,0 0,0" row1="2,0.5 1,0.5 0,0 0,0 0,0" row2="2,0.5 1,0.5 0,0 0,0 0,0" row3="2,0.5 1,0.5 0,0 0,0 0,0" row4="2,0.5 1,0.5 0,0 0,0 0,0" />
+    </DeformableSprite>
+  </Ashacle>
+  <!--Fungaloid speed="30.0" wanderamount="0.05" wanderzamount="0.1" swarmmin="1" swarmmax="3" swarmradius="300" scale="0.35" commonness="0" disablerotation="true" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="theaphoticplateau" commonness="100" />
+    <overridecommonness leveltype="thegreatsea" commonness="40" />
+    <Sprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="609,27,140,99" origin="0.5,0.3" />
+  </Fungaloid>-->
+  <Thistlefish speed="80.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="10" swarmradius="500" scale="0.35" commonness="0" disableflipping="true" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="europanridge" commonness="100" />
+    <overridecommonness leveltype="theaphoticplateau" commonness="40" />
+    <DeformableSprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="422,12,154,117" origin="0.7,0.5" resolution="5,5">
+      <SpriteDeformation type="inflate" resolution="5,5" frequency="2.0" scale="2.0" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+      <!-- inflate at the left, more horizontally than vertically -->
+      <SpriteDeformation type="custom" resolution="5,5" frequency="0.0" blendmode="multiply" row0="1,0.5 1,0.5 0.5,0.25 0,0 0,0" row1="1,0.5 1,0.5 0.5,0.25 0,0 0,0" row2="1,0.5 1,0.5 0.5,0.25 0,0 0,0" row3="1,0.5 1,0.5 0.5,0.25 0,0 0,0" row4="1,0.5 1,0.5 0.5,0.25 0,0 0,0" />
+    </DeformableSprite>
+  </Thistlefish>
+  <Flutterfish speed="200.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="10" swarmradius="500" scale="0.35" commonness="0" disableflipping="false" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="europanridge" commonness="100" />
+    <overridecommonness leveltype="theaphoticplateau" commonness="40" />
+    <DeformableSprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="697,575,228,141" origin="0.5,0.5" resolution="5,2">
+      <!-- left side moves up, and strength follows a sine curve (making it move up and down) -->
+      <SpriteDeformation type="custom" resolution="5,2" amplitude="0.2" frequency="3" row0="0,2 0,1 0,0 0,-0.5 0,0" />
+    </DeformableSprite>
+  </Flutterfish>
+  <Tatterfish speed="200.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="10" swarmradius="500" scale="0.35" commonness="0" disableflipping="false" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <overridecommonness leveltype="europanridge" commonness="80" />
+    <overridecommonness leveltype="theaphoticplateau" commonness="60" />
+    <DeformableSprite texture="Content/BackgroundCreatures/BackgroundCreatures.png" sourcerect="9,725,370,153" origin="0.5,0.5" resolution="5,2">
+      <!-- left side moves up, and strength follows a sine curve (making it move up and down) -->
+      <SpriteDeformation type="custom" resolution="5,2" amplitude="0.2" frequency="3" row0="0,2 0,1 0,0 0,-0.5 0,0" />
+    </DeformableSprite>
+  </Tatterfish>
+  
+  <GlowingJellyfish speed="20.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="3" swarmmax="10" swarmradius="1000" scale="0.5" disablerotation="true" disableflipping="true" commonness="10" mindepth="5000" maxdepth="8000" fadeoutdepth="10000">
+    <DeformableSprite texture="Content/BackgroundCreatures/GlowingBgCreatures.png" sourcerect="1,2,109,162" resolution="5,5">
+      <SpriteDeformation type="inflate" resolution="5,5" frequency="2" scale="1" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+      <!-- inflate at the top, more horizontally than vertically-->
+      <SpriteDeformation type="custom" resolution="5,5" frequency="0.0" blendmode="multiply" row0="1,0.5 1,0.5 1,0.5 1,0.5 1,0.5" row1="1,0.5 1,0.5 1,0.5 1,0.5 1,0.5" row2="0,0 0,0 0,0 0,0 0,0" row3="0,0 0,0 0,0 0,0 0,0" row4="0,0 0,0 0,0 0,0 0,0" />
+    </DeformableSprite>
+    <DeformableLightSprite texture="Content/BackgroundCreatures/GlowingBgCreatures.png" sourcerect="1,2,109,162" resolution="5,5">
+      <SpriteDeformation type="inflate" resolution="5,5" frequency="2" scale="1" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+    </DeformableLightSprite>
+  </GlowingJellyfish>
+
+  <PaasselkaDevil1 speed="20.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="1" scale="5.0" disablerotation="true" disableflipping="true" mindepth="3000" maxdepth="10000" commonness="0">
+    <overridecommonness leveltype="ridgebasic" commonness="1" />
+    <overridecommonness leveltype="ridgeadvanced" commonness="1" />
+    <DeformableSprite texture="Content/BackgroundCreatures/GlowingBgCreatures.png" sourcerect="114,1,134,162" resolution="5,5">
+      <SpriteDeformation type="noise" resolution="5,5" frequency="0.99" amplitude="2.0" changespeed="0.2" blendmode="Add" sync="1" typename="noise" strength="1" maxrotation="90" usemovementsine="False" stopwhenhostisdead="False" onlyinwater="True" sineoffset="0" />
+      <SpriteDeformation type="inflate" resolution="5,5" frequency="0.2" scale="1" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+    </DeformableSprite>
+    <DeformableLightSprite texture="Content/BackgroundCreatures/GlowingBgCreatures.png" sourcerect="114,1,134,162" resolution="5,5">
+      <SpriteDeformation type="noise" resolution="5,5" frequency="0.99" amplitude="2.0" changespeed="0.2" blendmode="Add" sync="1" typename="noise" strength="1" maxrotation="90" usemovementsine="False" stopwhenhostisdead="False" onlyinwater="True" sineoffset="0"/>
+      <SpriteDeformation type="inflate" resolution="5,5" frequency="0.2" scale="1" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+    </DeformableLightSprite>
+  </PaasselkaDevil1>
+
+  <Behemoth speed="20.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="1" scale="10.0" disablerotation="true" disableflipping="true" mindepth="6000" maxdepth="10000" commonness="0" maxcount="1">
+    <overridecommonness leveltype="thegreatsea" commonness="1" />
+    <Sprite texture="Content/BackgroundCreatures/Behemoth.png" sourcerect="0,299,512,299" origin="0.5,0.7"/>
+    <LightSprite texture="Content/BackgroundCreatures/Behemoth.png" sourcerect="0,0,512,299" origin="0.5,0.6"/>
+  </Behemoth>
+  <Lightning1 speed="20.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="1" scale="10.0" flashinterval="15" flashduration="0.5" disablerotation="true" disableflipping="true" mindepth="8000" maxdepth="10000" fadeout="false" commonness="0">
+    <overridecommonness leveltype="thegreatsea" commonness="10" />
+    <Sprite texture="Content/Map/Biomes/TheGreatSea/Lightning.png" sourcerect="0,0,859,567" origin="0.5,0.5"/>
+    <LightSprite texture="Content/Map/Biomes/TheGreatSea/Lightning.png" sourcerect="0,0,859,567" origin="0.5,0.5"/>
+  </Lightning1>
+  <Lightning2 speed="20.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="1" scale="10.0" flashinterval="16" flashduration="0.5" disablerotation="true" disableflipping="true" mindepth="8000" maxdepth="10000" fadeout="false" commonness="0">
+    <overridecommonness leveltype="thegreatsea" commonness="10" />
+    <Sprite texture="Content/Map/Biomes/TheGreatSea/Lightning.png" sourcerect="5,571,1182,659" origin="0.5,0.5"/>
+    <LightSprite texture="Content/Map/Biomes/TheGreatSea/Lightning.png" sourcerect="5,571,1182,659" origin="0.5,0.5"/>
+  </Lightning2>
+  <Lightning3 speed="20.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="1" scale="10.0" flashinterval="18" flashduration="0.5" disablerotation="true" disableflipping="true" mindepth="8000" maxdepth="10000" fadeout="false" commonness="0">
+    <overridecommonness leveltype="thegreatsea" commonness="10" />
+    <Sprite texture="Content/Map/Biomes/TheGreatSea/Lightning.png" sourcerect="1249,610,802,561" origin="0.5,0.5"/>
+    <LightSprite texture="Content/Map/Biomes/TheGreatSea/Lightning.png" sourcerect="1249,610,802,561" origin="0.5,0.5"/>
+  </Lightning3>
+  <ThunderCloud speed="20.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="1" scale="10.0" disablerotation="true" disableflipping="true" mindepth="5000" maxdepth="7000" fadeout="true" commonness="0">
+    <overridecommonness leveltype="thegreatsea" commonness="10" />
+    <Sprite texture="Content/Map/Biomes/TheGreatSea/Lightning.png" sourcerect="880,0,1171,605" origin="0.5,0.5"/>
+    <LightSprite texture="Content/Map/Biomes/TheGreatSea/Lightning.png" sourcerect="880,0,1171,605" origin="0.5,0.5"/>
+  </ThunderCloud>
+
+  <IceCloud speed="10.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="1" swarmradius="1000"  mindepth="1000" maxdepth="10000"  scale="2" disablerotation="true" disableflipping="true" commonness="0">
+    <overridecommonness leveltype="thegreatsea" commonness="100" />
+    <overridecommonness leveltype="plateautransition" commonness="20" />
+    <DeformableSprite texture="Content/BackgroundCreatures/TheGreatSeaBG.png" sourcerect="0,2,506,501" resolution="10,10">
+      <SpriteDeformation type="noise" resolution="10,10" frequency="0.05" amplitude="0.2" changespeed="0.05" blendmode="Add" sync="1" typename="noise" strength="1" maxrotation="90" usemovementsine="False" stopwhenhostisdead="False" onlyinwater="True" sineoffset="0" />
+      <SpriteDeformation type="inflate" resolution="10,10" frequency="0.2" scale="0.2" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+    </DeformableSprite>
+    <DeformableLightSprite texture="Content/BackgroundCreatures/TheGreatSeaBG.png" sourcerect="0,2,506,501">
+      <SpriteDeformation type="noise" resolution="10,10" frequency="0.05" amplitude="0.2" changespeed="0.05" blendmode="Add" sync="1" typename="noise" strength="1" maxrotation="90" usemovementsine="False" stopwhenhostisdead="False" onlyinwater="True" sineoffset="0" />
+      <SpriteDeformation type="inflate" resolution="10,10" frequency="0.05" scale="0.2" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+    </DeformableLightSprite>
+  </IceCloud>
+  <BioluminescentAlgae speed="10.0" wanderamount="0.1" wanderzamount="0.1" swarmmin="1" swarmmax="1" swarmradius="1000"  mindepth="1000" maxdepth="10000"  scale="2" disablerotation="true" disableflipping="true" commonness="0">
+    <overridecommonness leveltype="thegreatsea" commonness="100" />
+    <overridecommonness leveltype="plateautransition" commonness="20" />
+    <DeformableSprite texture="Content/BackgroundCreatures/TheGreatSeaBG.png" sourcerect="0,522,588,467" resolution="10,10">
+      <SpriteDeformation type="noise" resolution="10,10" frequency="0.05" amplitude="0.5" changespeed="0.05" blendmode="Add" sync="1" typename="noise" strength="1" maxrotation="90" usemovementsine="False" stopwhenhostisdead="False" onlyinwater="True" sineoffset="0" />
+      <SpriteDeformation type="inflate" resolution="10,10" frequency="0.2" scale="0.2" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+    </DeformableSprite>
+    <DeformableLightSprite texture="Content/BackgroundCreatures/TheGreatSeaBG.png" sourcerect="0,522,588,467" resolution="10,10">
+      <SpriteDeformation type="noise" resolution="10,10" frequency="0.05" amplitude="0.5" changespeed="0.05" blendmode="Add" sync="1" typename="noise" strength="1" maxrotation="90" usemovementsine="False" stopwhenhostisdead="False" onlyinwater="True" sineoffset="0" />
+      <SpriteDeformation type="inflate" resolution="10,10" frequency="0.05" scale="0.2" sync="1" stopwhenhostisdead="True" typename="inflate" blendmode="Add" usemovementsine="False" sineoffset="0" strength="1" maxrotation="90" onlyinwater="False" />
+    </DeformableLightSprite>
+  </BioluminescentAlgae>
+
+
+</backgroundcreatures>
