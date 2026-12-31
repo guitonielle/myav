@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<MapGenerationParameters
+  DifficultyZones="6"
+  GateCount="2,2,2,2,2,1"
+  Width="8000"
+  Height="800"
+  MinZoom="1.0"
+  MaxZoom="1.4"
+  VoronoiSiteInterval="300,150"
+  VoronoiSiteVariance="200,10"
+  MinLocationDistance="80"
+  MinConnectionDistance="60"
+  SmallLevelConnectionLength="100"
+  LargeLevelConnectionLength="1000"
+  ConnectionIndicatorIterationMultiplier="0.07"
+  ConnectionIndicatorDisplacementMultiplier="0.1"
+  MapTileColor="150,150,150,255"
+  LocationIconSize="50"
+  LocationConnectionWidth="6"
+  IndicatorColor="128,206,175,255"
+  ConnectionColor="128,206,175,150"
+  HighlightedConnectionColor="193,232,217,200"
+  UnvisitedConnectionColor="200,200,200,100"
+  MapPixelsPerKilometer="1000">
+  
+  <PassedConnectionSprite texture="Content/Map/MapAtlas.png" sourcerect="1,641,45,16"/>
+  <ConnectionSprite texture="Content/Map/MapAtlas.png" sourcerect="44,641,45,16"/>
+  <ZoneIndicator texture="Content/Map/MapCircle.png" sourcerect="0,0,150,1024" origin="0.5,0.5" premultiplyalpha="false"/>
+  <DecorativeGraphSprite texture="Content/Map/MapAtlas.png" sourcerect="0,0,1024,640" columns="4" rows="5" emptyframes="3" premultiplyalpha="false"/>
+  <CurrentLocationIndicator texture="Content/Map/MapAtlas.png" sourcerect="512,768,128,128" origin="0.5,0.5"/>
+  <SelectedLocationIndicator texture="Content/Map/MapAtlas.png" sourcerect="802,793,186,205" origin="0.5,0.5"/>  
+  <MissionIcon texture="Content/Map/MapAtlas.png" sourcerect="79,759,30,30" origin="0.5,0.5"/>
+  <TypeChangeIcon texture="Content/Map/MapAtlas.png" sourcerect="41,759,30,30" origin="0.5,0.5"/>
+  
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="0,0,512,512" origin="0.5,0.5" biome="coldcaverns"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="512,0,512,512" origin="0.5,0.5" biome="coldcaverns"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="1024,0,512,512" origin="0.5,0.5" biome="coldcaverns"/>
+  
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="0,512,512,512" origin="0.5,0.5" biome="europanridge"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="512,512,512,512" origin="0.5,0.5" biome="europanridge"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="1024,512,512,512" origin="0.5,0.5" biome="europanridge"/>
+   
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="0,1024,512,512" origin="0.5,0.5" biome="theaphoticplateau"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="512,1024,512,512" origin="0.5,0.5" biome="theaphoticplateau"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="1024,1024,512,512" origin="0.5,0.5" biome="theaphoticplateau"/>  
+
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="0,1536,512,512" origin="0.5,0.5" biome="thegreatsea"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="512,1536,512,512" origin="0.5,0.5" biome="thegreatsea"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="1024,1536,512,512" origin="0.5,0.5" biome="thegreatsea"/>
+  
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="1536,0,512,512" origin="0.5,0.5" biome="hydrothermalwastes"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="1536,512,512,512" origin="0.5,0.5" biome="hydrothermalwastes"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="1536,1024,512,512" origin="0.5,0.5" biome="hydrothermalwastes"/>
+  
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="0,1536,512,512" origin="0.5,0.5" biome="endzone"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="512,1536,512,512" origin="0.5,0.5" biome="endzone"/>
+  <MapTile texture="Content/Map/MapPieces/MapPieces.png" sourcerect="1024,1536,512,512" origin="0.5,0.5" biome="endzone"/>
+  
+  <FogOfWarSprite texture="Content/Map/MapPieces/MapPieces.png" sourcerect="1536,1536,512,512" origin="0.5,0.5"/>
+
+  <!-- Jovian Radiation parameters (these do not apply to normal types of radiation)
+    startingradiation: How far the Jovian radiation is when the campaign starts. Negative numbers mean it's left of the left edge of the map, not yet visible.
+    radiationstep: How much Jovian radiation progresses for each "jump" as time passes.
+    radiationdamagedelay: The interval (in seconds) at which the radiation's effect is applied.
+    radiationdamageamount:  The amount of radiation's effect applied. This is only named "damage" for backwards compatibility reasons.
+    radiationdamagemultipliedperpixeldistance: Length of the period at which the radiation is multiplied as it progresses, measured in map pixels. Eg. if this is 200 and the radiation has progressed 500 map pixels from the left, the left half will have a multiplier of 2x.
+    criticalradiationthreshold: How many turns an outpost can spend in radiation before being abandoned.
+    minimumoutpostamount: This amount of outposts furthest right on the campaign map are always safe from being abandoned. 
+    animationspeed: The speed of the animation effect on the campaign map.
+  -->
+  <RadiationParams 
+    startingradiation="-200.0" 
+    radiationstep="40.0"
+    radiationdamagedelay="10.0"
+    radiationdamageamount="1.0"
+    radiationdamagemultipliedperpixeldistance="250"
+    criticalradiationthreshold="10"
+    minimumoutpostamount="3"
+    animationspeed="3.0"
+    radiationareacolor="139,0,0,85"
+    radiationbordertint="255,0,0,255"
+    borderanimationspeed="16.66"
+  />
+</MapGenerationParameters>
