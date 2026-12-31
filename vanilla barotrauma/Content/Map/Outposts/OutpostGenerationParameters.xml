@@ -1,0 +1,518 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OutpostGenerationParameters>
+  
+  <!-- fallback config for level types that aren't included here (for example, modded location types) -->
+  <OutpostConfig
+    identifier="fallback"
+    totalmodulecount="6" 
+    minhallwaylength="200"
+    alwaysgeneratehallways="false">
+    <modulecount flag="Airlock" count="1"/>
+    <modulecount flag="EngineeringModule" count="1"/>
+    <modulecount flag="AdminModule" count="1"/>
+  </OutpostConfig>
+  
+  <OutpostConfig
+    identifier="outpost"
+    replaceinradiation="AbandonedIrradiated"
+    totalmodulecount="13" 
+    appendtoreachtotalmodulecount="false"
+    minhallwaylength="200"
+    alwaysgeneratehallways="false"
+    allowedlocationtypes="Outpost">
+    <modulecount flag="Airlock" count="1"/>
+    <modulecount flag="EngineeringModule" count="1"/>
+    <modulecount flag="ShipyardModule" count="1"/>
+    <modulecount flag="AdminModule" count="1"/>
+    <modulecount flag="CrewModule" order="1" count="1"/>
+    <modulecount flag="MedicalModule" order="1" count="1"/>
+    <modulecount flag="CivBunksModule" order="2" count="1"/>
+    <modulecount flag="FarmingModule" order="2" count="1"/>
+    <modulecount flag="StorageModule" order="3" count="1"/>
+    <modulecount flag="ClownModule" count="1" order="3" requiredfaction="clowns"/>
+    <modulecount flag="HuskModule" count="1" order="3" requiredfaction="huskcult"/>
+    <modulecount flag="OptionalModule" order="3" probability="0.1" count="1"/>
+
+    <modulecount flag="TurretModuleLeft" order="4" count="1" OutpostSideToAttachTo="Left" RequireDownwardsVisibility="true"/>
+    <modulecount flag="TurretModuleRight" order="4" count="1" OutpostSideToAttachTo="Right" RequireDownwardsVisibility="true"/>
+
+    <npcs>
+      <!-- spawn priorities are configured as follows, from highest to lowest prio:
+          - outpost manager
+          - one security officer, to make it more likely that there's always at least one security officer
+          - one merchant (generic one where available, engineering merchant elsewhere), important so there's a way to get fuel or other crucial supplies
+          - service-offering NPCs (excluding specialized merchants), farmers, reactor operator (not crucial because other NPCs can operate the reactor too)
+          - (default): commoners, miners, researchers, specialized merchants, everything else that doesn't fit in the other categories
+          - clown & husk merchants
+          - clown & husk commoners (= husks and clowns are the first ones to disappear if the population of the outpost drops)-->      
+      
+      <npc from="outpostnpcs1" identifier="outpostmanagercoalition" faction="coalition" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+
+      <npc from="outpostnpcs1" identifier="outpostmanagerseparatists" faction="separatists" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists"/>
+
+      <!-- spawn clown/husk outpost managers if they're the primary faction in the outpost -->
+      <npc from="outpostnpcs1" identifier="outpostmanagerclown" faction="clowns" factiontype="Primary" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="outpostmanagerhusks" faction="huskcult" factiontype="Primary" spawnpriority="10"/>
+      
+      <npc from="outpostnpcs1" identifier="merchantoutpost" spawnpriority="2"/>
+      <npc from="outpostnpcs1" identifier="hrmanager" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subupgradenpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subsalesnpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="reactoroperator" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="outpostdoctor" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="farmer" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="merchantengineering" />
+      <npc from="outpostnpcs1" identifier="merchantmedical"/>
+      <!-- night club merchant is configured to only spawn if there's appropriate spawn points in the outpost -->
+      <npc from="outpostnpcs1" identifier="merchantnightclub" />
+      <npc from="outpostnpcs1" identifier="commoner"/>
+      <npc from="outpostnpcs1" identifier="commoner"/>
+      <npc from="outpostnpcs1" identifier="commoner"/>
+
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="merchantclown" faction="clowns" spawnpriority="-1"/>
+
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="merchanthusk" faction="huskcult" spawnpriority="-1"/>
+    </npcs>
+  </OutpostConfig>
+  
+  <OutpostConfig
+    identifier="miningoutpost"
+    replaceinradiation="AbandonedIrradiated"
+    totalmodulecount="13"
+    appendtoreachtotalmodulecount="false"
+    minhallwaylength="200"
+    alwaysgeneratehallways="false"
+    allowedlocationtypes="Mine">
+    <modulecount flag="Airlock" count="1"/>
+    <modulecount flag="EngineeringModule" count="1"/>
+    <modulecount flag="ShipyardModule" count="1"/>
+    <modulecount flag="AdminModule" count="1"/>
+    <modulecount flag="CrewModule" order="1" count="1"/>
+    <modulecount flag="MedicalModule" order="1" count="1"/>
+    <modulecount flag="CivBunksModule" order="2" count="1"/>
+    <modulecount flag="MineModule" order="2" count="1"/>
+    <modulecount flag="StorageModule" order="3" count="1"/>
+    <modulecount flag="ClownModule" count="1" order="3" requiredfaction="clowns"/>
+    <modulecount flag="HuskModule" count="1" order="3" requiredfaction="huskcult"/>
+    <modulecount flag="OptionalModule" order="3" probability="0.1" count="1"/>
+
+    <modulecount flag="TurretModuleLeft" order="4" count="1" OutpostSideToAttachTo="Left" RequireDownwardsVisibility="true"/>
+    <modulecount flag="TurretModuleRight" order="4" count="1" OutpostSideToAttachTo="Right" RequireDownwardsVisibility="true"/>
+
+    <npcs>
+      <npc from="outpostnpcs1" identifier="outpostmanagercoalition" faction="coalition" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+
+      <npc from="outpostnpcs1" identifier="outpostmanagerseparatists" faction="separatists" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists"/>
+
+      <!-- spawn clown/husk outpost managers if they're the primary faction in the outpost -->
+      <npc from="outpostnpcs1" identifier="outpostmanagerclown" faction="clowns" factiontype="Primary" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="outpostmanagerhusks" faction="huskcult" factiontype="Primary" spawnpriority="10"/>
+      
+      <npc from="outpostnpcs1" identifier="merchantmine" spawnpriority="2"/>
+      
+      <npc from="outpostnpcs1" identifier="hrmanager" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subupgradenpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subsalesnpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="reactoroperator" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="outpostdoctor" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="merchantengineering"/>
+      <npc from="outpostnpcs1" identifier="merchantmedical"/>
+      <!-- night club merchant is configured to only spawn if there's appropriate spawn points in the outpost -->
+      <npc from="outpostnpcs1" identifier="merchantnightclub" />
+      <npc from="outpostnpcs1" identifier="miner"/>
+      <npc from="outpostnpcs1" identifier="miner"/>
+      <npc from="outpostnpcs1" identifier="miner"/>
+
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="merchantclown" faction="clowns" spawnpriority="-1"/>
+
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="merchanthusk" faction="huskcult" spawnpriority="-1"/>
+    </npcs>
+  </OutpostConfig>
+  
+  <OutpostConfig
+    identifier="researchoutpost"
+    replaceinradiation="AbandonedIrradiated"
+    totalmodulecount="14"
+    appendtoreachtotalmodulecount="false"
+    minhallwaylength="200"
+    alwaysgeneratehallways="false"
+    allowedlocationtypes="Research">
+    <modulecount flag="Airlock" count="1"/>
+    <modulecount flag="EngineeringModule" count="1"/>
+    <modulecount flag="ShipyardModule" count="1"/>
+    <modulecount flag="AdminModule" count="1"/>
+    <modulecount flag="CrewModule" order="1" count="1"/>
+    <modulecount flag="MedicalModule" order="1" count="1"/>
+    <modulecount flag="CivBunksModule" order="2" count="1"/>
+    <modulecount flag="FarmingModule" order="2" count="1"/>
+    <modulecount flag="ResearchModule" order="2" count="1"/>
+    <modulecount flag="StorageModule" order="3" count="1"/>
+    <modulecount flag="ClownModule" count="1" order="3" requiredfaction="clowns"/>
+    <modulecount flag="HuskModule" count="1" order="3" requiredfaction="huskcult"/>
+    <modulecount flag="OptionalModule" order="3" probability="0.1" count="1"/>
+
+    <modulecount flag="TurretModuleLeft" order="4" count="1" OutpostSideToAttachTo="Left" RequireDownwardsVisibility="true"/>
+    <modulecount flag="TurretModuleRight" order="4" count="1" OutpostSideToAttachTo="Right" RequireDownwardsVisibility="true"/>
+
+    <npcs>
+      <npc from="outpostnpcs1" identifier="outpostmanagercoalition" faction="coalition" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+
+      <npc from="outpostnpcs1" identifier="outpostmanagerseparatists" faction="separatists" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists"/>
+
+      <!-- spawn clown/husk outpost managers if they're the primary faction in the outpost -->
+      <npc from="outpostnpcs1" identifier="outpostmanagerclown" faction="clowns" factiontype="Primary" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="outpostmanagerhusks" faction="huskcult" factiontype="Primary" spawnpriority="10"/>
+      
+      <npc from="outpostnpcs1" identifier="merchantresearch" spawnpriority="2" />
+      
+      <npc from="outpostnpcs1" identifier="hrmanager" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subupgradenpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subsalesnpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="reactoroperator" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="outpostdoctor" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="farmer" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="merchantengineering"/>
+      <npc from="outpostnpcs1" identifier="merchantmedical"/>
+      <!-- night club merchant is configured to only spawn if there's appropriate spawn points in the outpost -->
+      <npc from="outpostnpcs1" identifier="merchantnightclub" />
+      <npc from="outpostnpcs1" identifier="researcher"/>
+      <npc from="outpostnpcs1" identifier="researcher"/>
+      <npc from="outpostnpcs1" identifier="researcher"/>
+
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="merchantclown" faction="clowns" spawnpriority="-1"/>
+
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="merchanthusk" faction="huskcult" spawnpriority="-1"/>
+    </npcs>
+  </OutpostConfig>
+  
+  <OutpostConfig
+    identifier="militaryoutpost"
+    replaceinradiation="AbandonedIrradiated"
+    totalmodulecount="13" 
+    appendtoreachtotalmodulecount="false"
+    minhallwaylength="200"
+    alwaysgeneratehallways="false"
+    allowedlocationtypes="Military">
+    <modulecount flag="Airlock" count="1"/>
+    <modulecount flag="EngineeringModule" count="1"/>
+    <modulecount flag="ShipyardModule" count="1"/>
+    <modulecount flag="AdminModule" count="1"/>
+    <modulecount flag="SecCrewModule" order="1" count="1"/>
+    <modulecount flag="MedicalModule" order="1" count="1"/>
+    <modulecount flag="CivBunksModule" order="2" count="1"/>
+    <modulecount flag="SecurityModule" order="2" count="1"/>
+    <modulecount flag="StorageModule" order="3" count="1"/>
+    <modulecount flag="ClownModule" count="1" order="3" requiredfaction="clowns"/>
+    <modulecount flag="HuskModule" count="1" order="3" requiredfaction="huskcult"/>
+    <modulecount flag="OptionalModule" order="3" probability="0.1" count="1"/>
+
+    <modulecount flag="TurretModuleLeft" order="4" count="1" OutpostSideToAttachTo="Left" RequireDownwardsVisibility="true"/>
+    <modulecount flag="TurretModuleRight" order="4" count="1" OutpostSideToAttachTo="Right" RequireDownwardsVisibility="true"/>
+
+    <npcs>
+      <npc from="outpostnpcs1" identifier="outpostmanagercoalition" faction="coalition" spawnpriority="10"/>
+      <!-- high prio for at least one security officer -->
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition" spawnpriority="5"/>
+      <!-- slightly elevated prio for a 2nd security officer -->
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+
+      <npc from="outpostnpcs1" identifier="outpostmanagerseparatists" faction="separatists" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists"/>
+
+      <!-- spawn clown/husk outpost managers if they're the primary faction in the outpost -->
+      <npc from="outpostnpcs1" identifier="outpostmanagerclown" faction="clowns" factiontype="Primary" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="outpostmanagerhusks" faction="huskcult" factiontype="Primary" spawnpriority="10"/>
+      
+      <npc from="outpostnpcs1" identifier="merchantmilitary" spawnpriority="2" />
+      
+      <npc from="outpostnpcs1" identifier="hrmanager" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subupgradenpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subsalesnpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="reactoroperator" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="outpostdoctor" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="merchantarmory"/>
+      <!-- night club merchant is configured to only spawn if there's appropriate spawn points in the outpost -->
+      <npc from="outpostnpcs1" identifier="merchantnightclub" />
+      <npc from="outpostnpcs1" identifier="merchantengineering"/>
+      <npc from="outpostnpcs1" identifier="merchantmedical"/>
+      <npc from="outpostnpcs1" identifier="commoner"/>
+      <npc from="outpostnpcs1" identifier="commoner"/>
+      <npc from="outpostnpcs1" identifier="commoner"/>
+
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="merchantclown" faction="clowns" spawnpriority="-1"/>
+
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="merchanthusk" faction="huskcult" spawnpriority="-1"/>
+    </npcs>
+  </OutpostConfig>
+  
+  <OutpostConfig
+    identifier="city"
+    replaceinradiation="AbandonedIrradiated"
+    totalmodulecount="16"
+    appendtoreachtotalmodulecount="false"
+    minhallwaylength="200"
+    alwaysgeneratehallways="false"
+    allowedlocationtypes="City">
+    <modulecount flag="Airlock" count="1"/>
+    <modulecount flag="EngineeringModule" count="1"/>
+    <modulecount flag="AdminModule" count="1"/>
+    <modulecount flag="MedicalModule" count="1" order="1" />
+    <modulecount flag="ResearchModule" count="1" order="1" />
+    <modulecount flag="ResidentialModuleMain" count="1" order="2" />
+    <modulecount flag="SecurityModule" count="1" order="2" />
+    <modulecount flag="ArmoryModule" count="1" order="2" />
+    <modulecount flag="FarmingModule" count="1" order="2" />
+    <modulecount flag="StorageModule" order="3" count="1"/>
+    <modulecount flag="ClownModule" count="1" order="3" requiredfaction="clowns"/>
+    <modulecount flag="HuskModule" count="1" order="3" requiredfaction="huskcult"/>
+    <modulecount flag="OptionalModule" probability="0.3" count="1" order="3" />
+
+    <modulecount flag="TurretModuleLeft" order="4" count="1" OutpostSideToAttachTo="Left" RequireDownwardsVisibility="true"/>
+    <modulecount flag="TurretModuleRight" order="4" count="1" OutpostSideToAttachTo="Right" RequireDownwardsVisibility="true"/>
+    <modulecount flag="TurretModuleBottom" order="4" count="1" OutpostSideToAttachTo="Bottom" RequireDownwardsVisibility="true"/>
+    <modulecount flag="TurretModuleLarge" order="4" count="1" OutpostSideToAttachTo="Bottom" RequireDownwardsVisibility="true"/>
+    
+    <npcs>
+      <npc from="outpostnpcs1" identifier="outpostmanagercoalition" faction="coalition" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+
+      <npc from="outpostnpcs1" identifier="outpostmanagerseparatists" faction="separatists" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists"/>
+      <npc from="outpostnpcs1" identifier="securitynpcseparatists" faction="separatists"/>
+
+      <!-- spawn clown/husk outpost managers if they're the primary faction in the outpost -->
+      <npc from="outpostnpcs1" identifier="outpostmanagerclown" faction="clowns" factiontype="Primary" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="outpostmanagerhusks" faction="huskcult" factiontype="Primary" spawnpriority="10"/>
+      
+      <npc from="outpostnpcs1" identifier="merchantcity" spawnpriority="2"/>
+      
+      <npc from="outpostnpcs1" identifier="hrmanager" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subupgradenpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subsalesnpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="reactoroperator" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="outpostdoctor" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="merchantengineering" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="farmer" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="merchantarmory"/>
+      <npc from="outpostnpcs1" identifier="merchantmedical"/>
+      <!-- night club merchant is configured to only spawn if there's appropriate spawn points in the outpost -->
+      <npc from="outpostnpcs1" identifier="merchantnightclub" />
+      <npc from="outpostnpcs1" identifier="commoner"/>
+      <npc from="outpostnpcs1" identifier="commoner"/>
+      <npc from="outpostnpcs1" identifier="commoner"/>
+      <npc from="outpostnpcs1" identifier="researcher"/>
+      <npc from="outpostnpcs1" identifier="researcher"/>
+
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="clown" faction="clowns" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="merchantclown" faction="clowns" spawnpriority="-1"/>
+      
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="huskcultist" faction="huskcult" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="merchanthusk" faction="huskcult" spawnpriority="-1"/>
+    </npcs>
+  </OutpostConfig>
+  
+  <OutpostConfig
+    identifier="abandonedoutpost"
+    totalmodulecount="6" 
+    minhallwaylength="200"
+    alwaysgeneratehallways="false"
+    allowedlocationtypes="Abandoned"
+    spawncrewinsideoutpost="false"
+    alwaysdestructible="true"
+    alwaysrewireable="true"
+    allowstealing="true">
+    <modulecount flag="AbandonedAirlock" count="1"/>
+    <modulecount flag="AbandonedEngineeringModule" count="1"/>
+    <modulecount flag="AbandonedAdminModule" count="1"/>
+    <modulecount flag="AbandonedCrewModule" count="1"/>
+    <modulecount flag="AbandonedResearchModule" count="1"/>
+    <modulecount flag="AbandonedSecurityModule" count="1"/>
+  </OutpostConfig>
+
+  <OutpostConfig
+    identifier="tutorialoutpost"
+    allowedlocationtypes="tutorialoutpost"
+    outpostfilepath="Content/Tutorials/CampaignStartOutpost.sub">
+    <npcs>
+      <npc from="tutorialnpcs" identifier="merchanttutorial"/>
+      <npc from="outpostnpcs1" identifier="outpostmanagercoalition"/>
+      <npc from="outpostnpcs1" identifier="commoner"/>
+      <npc from="outpostnpcs1" identifier="commoner"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition"/>
+    </npcs>
+  </OutpostConfig>
+
+  <OutpostConfig
+    identifier="endoutpostentrance"
+    totalmodulecount="1"
+    GenerateFullOutpostInsteadOfEntrance="true"
+    minwaterpercentage="100" maxwaterpercentage="100"
+    allowedlocationtypes="EndLocation"
+    spawncrewinsideoutpost="false"
+    alwaysdestructible="true"
+    alwaysrewireable="true"
+    allowstealing="true"
+    lockunuseddoors="false"
+    drawbehindsubs="true"
+    AlwaysShowStructuresOnSonar="true"
+    leveltype="LocationConnection">
+    <modulecount flag="EndOutpostEntrance" count="1"/>
+  </OutpostConfig>
+
+  <OutpostConfig
+    identifier="endoutpostmid"
+    totalmodulecount="1"
+    minwaterpercentage="100" maxwaterpercentage="100"
+    removeunusedgaps="false"
+    allowedlocationtypes="EndLocation"
+    forcetoendlocationindex="0"
+    spawncrewinsideoutpost="false"
+    alwaysdestructible="true"
+    alwaysrewireable="true"
+    allowstealing="true"
+    lockunuseddoors="false"
+    drawbehindsubs="true"
+    leveltype="Outpost">
+    <modulecount flag="EndOutpostMid" count="1"/>
+  </OutpostConfig>
+
+  <OutpostConfig
+    identifier="endoutpostfinal"
+    totalmodulecount="1"
+    minwaterpercentage="100" maxwaterpercentage="100"
+    removeunusedgaps="false"
+    allowedlocationtypes="EndLocation"
+    forcetoendlocationindex="1"
+    spawncrewinsideoutpost="false"
+    alwaysdestructible="true"
+    alwaysrewireable="true"
+    allowstealing="true"
+    lockunuseddoors="false"
+    drawbehindsubs="true"
+    leveltype="Outpost">
+    <modulecount flag="EndOutpostFinal" count="1"/>
+  </OutpostConfig>
+
+  <OutpostConfig
+    identifier="colonypvp"
+    totalmodulecount="1"
+    AlwaysRewireable="true"
+    AllowStealing="true"
+    AlwaysDestructible="true"
+    outposttag="PvPOutpost"
+    AllowedGameModes="pvp">
+  </OutpostConfig>
+
+  <OutpostConfig
+    identifier="uusiturcu"
+    totalmodulecount="1"
+    allowedlocationtypes="uusi-turcu"
+    OutpostFilePath="Content/Map/Outposts/Uusi-Turcu.sub"
+    EntranceTag="OutpostEntrance">
+    
+    <npcs>
+      <npc from="outpostnpcs1" identifier="outpostmanagercoalition" faction="coalition" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+
+      <npc from="outpostnpcs1" identifier="merchantuusiturcu" spawnpriority="2"/>
+       <npc from="outpostnpcs1" identifier="merchantengineering" spawnpriority="2"/>
+      
+       <npc from="outpostnpcs1" identifier="hrmanager" spawnpriority="1"/>
+       <npc from="outpostnpcs1" identifier="subupgradenpc" spawnpriority="1"/>
+       <npc from="outpostnpcs1" identifier="subsalesnpc" spawnpriority="1"/>
+       <npc from="outpostnpcs1" identifier="reactoroperator" spawnpriority="1"/>
+       <npc from="outpostnpcs1" identifier="outpostdoctor" spawnpriority="1"/>
+       <npc from="outpostnpcs1" identifier="merchantmedical"/>
+       <npc from="outpostnpcs1" identifier="researcher"/>
+       <npc from="outpostnpcs1" identifier="researcher"/>
+       <npc from="outpostnpcs1" identifier="researcher"/>
+    </npcs>
+  </OutpostConfig>
+  
+  <OutpostConfig
+    identifier="newiapetus"
+    totalmodulecount="1"
+    allowedlocationtypes="newiapetus"
+    OutpostFilePath="Content/Map/Outposts/NewIapetus.sub"
+    EntranceTag="OutpostEntrance">
+    
+    <npcs>
+      <npc from="outpostnpcs1" identifier="outpostmanagercoalition" faction="coalition" spawnpriority="10"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition" spawnpriority="5"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+      <npc from="outpostnpcs1" identifier="securitynpccoalition" faction="coalition"/>
+
+      <npc from="outpostnpcs1" identifier="merchantnewiapetus" spawnpriority="2"/>
+      <npc from="outpostnpcs1" identifier="merchantengineering" spawnpriority="2"/>
+      
+      <npc from="outpostnpcs1" identifier="hrmanager" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subupgradenpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="subsalesnpc" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="reactoroperator" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="outpostdoctor" spawnpriority="1"/>
+      <npc from="outpostnpcs1" identifier="merchantarmory"/>
+      <npc from="outpostnpcs1" identifier="merchantmedical"/>
+      <npc from="outpostnpcs1" identifier="researcher"/>
+      <npc from="outpostnpcs1" identifier="researcher"/>
+      <npc from="outpostnpcs1" identifier="researcher"/>
+
+      <npc from="outpostnpcs1" identifier="clown" spawnpriority="-5"/>
+      <npc from="outpostnpcs1" identifier="merchantclown" spawnpriority="-1"/>
+
+      <npc from="outpostnpcs1" identifier="huskcultist" spawnpriority="-10"/>
+      <npc from="outpostnpcs1" identifier="merchanthusk" spawnpriority="-1"/>
+    </npcs>
+  </OutpostConfig>
+
+</OutpostGenerationParameters>
