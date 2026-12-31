@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Menu>
+
+  <!--<Image url="https://barotraumagame.com/gamedata/Halloween_menu.png" relativesize="0.15,0.21" minsize="200,158" pivot="BottomLeft" relativeoffset="0.3,0.64"/>
+   <Image url="https://barotraumagame.com/gamedata/HalloweenPackTextBlock.png"/>-->
+
+  <GUILayoutGroup anchor="TopRight" ishorizontal="false" relativeoffset="0.004,0.015" relativesize="0.25,0.9" relativespacing="0.005" childanchor="TopRight" style="null">
+
+    <Accordion text="Readme: UNSTABLE version" relativesize="0.6,0.04" style="MainMenuNotificationButton" openOnTop="true">
+	    <Conditional mingameversion="0.16.2.0" buildconfiguration="unstable"/>
+      <!--<GUIFrame resizetofitchildren="true" relativeresizescale="1.05,1.0" relativesize="1.0,1.0" style="TextFrame" anchor="TopRight">-->
+      <GUIListBox ishorizontal="false" relativesize="1.0,0.6" pivot="TopRight" anchor="BottomRight">
+        <GUIFrame resizetofitchildren="true" relativeresizescale="1.05,1.0" relativesize="1.0,1.0" anchor="TopCenter" style="TextFrame">
+        <GUILayoutGroup resizetofitchildren="true" relativesize="0.95,1.0" anchor="TopCenter" childanchor="TopCenter">
+          <Text relativesize="0.95,0.0" color="255,255,255,255">About the unstable test version</Text>
+          <Text relativesize="0.95,0.0" font="smallfont">
+Lots of games employ some manner of public testing like this, and different players may expect different things when entering one such test version. Here is what you should expect from ours:
+
+1. Quality will vary, and you should not expect the unstable to be a polished, balanced product (or even fully working at all times). Everything gets tested by our developers before being released into the unstable beta, but bugs can and will slip in. Furthermore, we use unstable to test work-in-progress versions of new systems, monsters, etc., and those will more often than not be seriously off balance at first. Thus the first guideline is: please do not walk in expecting a stable game version with new, cool things added – 9 times out of 10, you will be disappointed, and we don't want that!
+2. Quality will vary, and there are times when a serious issue which affects the release version has been fixed on unstable and we've just not been able to release that fix yet. Depending on where we are in our update cycle, the unstable may at times be more stable than release.
+3. Servers on the unstable are incompatible for players on the release version, and vice versa. Server filtering will take care of the biggest issues here, but it’s still something to keep in mind – if you’re not seeing any servers, check which version you’re on.
+4. Mods made for the unstable may be incompatible with release. At the same time, the unstable provides ways for modders to anticipate upcoming changes and update their mods for the latest new versions as soon as those are released.
+5. Test builds are released whenever we are able to – a public update will typically be preceded by several test builds as we improve on the update one iteration at a time. We will inform testers of a new build in our Discord[discord.gg], which you are warmly invited to join. You can also keep tabs on unstable releases on these Steam forums – read more about testing here.
+6. There is no NDA to sign, and the unstable beta is not a secret. You are welcome to tell your friends about it, and linking this post is a great way to tell them everything they need to know!
+          </Text>		 
+          <Text relativesize="0.95,0.0" color="255,255,255,255">About testing</Text>
+          <Text relativesize="0.95,0.0" font="smallfont">
+The most helpful thing anyone on the unstable can do is play it and have GameAnalytics data collection enabled in-game. We are able to extract hugely important and entirely anonymous, non-personal data that way without even needing to trouble you to write reports. If you don't want to enable GameAnalytics, however, that is perfectly alright too, and the reports you write to us yourself will still help us improve the game!
+
+Even with GameAnalytics on, writing reports (or finding out if similar reports have been written) about problems you encounter is appreciated. When you write reports about issues, the most helpful thing to do is to tell us about the problem in as much detail as you can, as clearly as you can. Of particular importance are the following:
+
+1. Version number and operating system info.
+2. Steps to reproduce: If you can, please tell us how to make this issue happen. When and how exactly does it occur?
+3. Crash reports, error messages, log files: if the game produces any text that you can send to us, please include that in full. Copypasted text, text files and screenshots are all useful for sharing this information.
+4. Language: please write in English, whenever possible, and please be clear, concise, and polite :)
+          </Text>
+          <Text relativesize="0.95,0.0" color="255,255,255,255">Where to report?</Text>
+          <Text relativesize="0.95,0.0" font="smallfont">
+These forums and the official Discord server are great for discussing, giving general feedback, pooling information and troubleshooting issues you encounter.
+
+For actually reporting issues to us, please visit our GitHub issue tracker (github.com/FakeFishGames/Barotrauma/issues) and create an account. While GitHub may take some time to get to know, it is the best and only place for you to check for duplicate reports of the same issue and receive and write replies to your own reports as well as those posted by others. Here your reports will be seen by our programmers directly.
+          </Text>
+        </GUILayoutGroup>
+      </GUIFrame>
+      </GUIListBox>
+    </Accordion>
+    
+
+    <Accordion text="Winter Update 2025 Changelog" relativesize="0.6,0.04" style="MainMenuNotificationButton" openOnTop="true">
+      <!--<GUIFrame resizetofitchildren="true" relativeresizescale="1.05,1.0" relativesize="1.0,1.0" style="TextFrame" anchor="TopRight">-->
+      <GUIListBox ishorizontal="false" relativesize="1.0,0.6" pivot="TopRight" anchor="BottomRight">
+        <GUIFrame resizetofitchildren="true" relativeresizescale="1.05,1.0" relativesize="1.0,1.0" anchor="TopCenter" style="TextFrame">
+        <GUILayoutGroup resizetofitchildren="true" relativesize="0.95,1.0" anchor="TopCenter" childanchor="TopCenter">
+          <Text relativesize="0.95,0.0" color="255,255,255,255">Changes and additions:</Text>
+          <Text relativesize="0.95,0.0" font="smallfont">
+- Wallaby, a new tier 2 Attack class submarine. Boasts an unexpectedly high amount of firepower for its size, while also providing a full set of fabrication facilities, but also includes weak points in the pipe system which can cause water hazards inside the sub.
+- Added valves and weakpoints. Weakpoints are pipes that can break, causing a water hazard (which floods the submarine and is hard to pass).
+- Weakpoints are repairable with a wrench. Turning off a valve makes it easier to repair, but makes any linked pumps not work while the valve is closed
+- Wall weakpoints have their condition linked to a wall. This means these walls cannot be cut as a shortcut between rooms
+- Added level background visuals to the sub editor's test mode to make it easier to see what the sub looks like in the actual in-game environments.
+- Balancing combat mission NPCs: improved the higher-level enemy NPCs and gave them better gear.
+- Made the rotation tool snap to 1-degree increments and the scale tool snap to 0.1 increments in the sub editor. Holding Shift while using the tools temporarily disables snapping.
+- Added 2 more input and output connections (0 and 9) to circuit boxes to make it match the mux/demux components and use 0-indexing like other components.
+- Increased the number of signal connections on relays from 2 to 5.
+- You can no longer revive characters with CPR when the character has no oxygen available (e.g. by giving CPR to someone wearing a diving suit with an empty oxygen tank). Not only was this weird, it made it easy to farm medical skill by repeatedly reviving the character with CPR.
+          </Text>
+
+          <Text relativesize="0.95,0.0" color="255,255,255,255">Multiplayer:</Text>
+          <Text relativesize="0.95,0.0" font="smallfont">
+- Fixed inventories and wallets sometimes resetting in multiplayer: more specifically, happened when a client was still connected to the server (for example in the lobby) and their character had despawned by the end of the round.
+- Fixed characters sometimes suffocating or dying if loading into the round takes a long time. Now the characters don't spawn until the client has fully loaded into the round.
+- Adjusted certain multiplier timeout thresholds to make errors such as "timed out", "expected old event" and "expected removed event" less frequent. Also made many of the timeout thresholds editable in the server config file (however, you should be careful when changing these values, as setting them too high may cause other issues).
+- Fixed AFK setting staying enabled when a client chooses to load a campaign, causing them to load into a round with no character.
+- Small improvements to the "direct join" prompt: autofocus on the text box, you can press enter to join.
+- Fixed non-player teams being affected by the friendly fire setting (e.g. bandits were unable to damage monsters when friendly fire was disabled).
+- Fixed input selector and output selector components' "move_input"/"move_output" signals not getting synced in multiplayer.
+- Fixed a syncing issue with the timed detonators that made it possible to make them explode immediately at the start of the next round by letting the timer reach 0, and then putting an explosive inside and waiting for the next round.
+          </Text>   
+
+          <Text relativesize="0.95,0.0" color="255,255,255,255">Fixes:</Text>
+          <Text relativesize="0.95,0.0" font="smallfont">
+- Attempt to fix reported freezes at 80% in the loading screen, which failed when the game failed to fetch an authentication ticket from Steam to be used for checking whether you've given consent to collect gameplay analytics.
+- Fixed explosions not showing up on the sonar if you've selected a status monitor linked to the nav terminal, instead of having directly selected the nav terminal.
+- Fixed reactors automatically adjusting themselves at the start of the round when the reactor is off or controlled by signals. The intention of the rapid autoadjustment is to make sure there's no overloads when the load suddenly drops as the sub starts receiving power from the outpost, but it should not run when the reactor is off or controlled by signals.
+- Fixed fire damaging characters through walls that are just slightly damaged, and overall improved the logic for calculating fire damage through gaps.
+- Fixed items sometimes disappearing when you drop them standing half-way through a door way (or more specifically, when the character is considered to be in the sub, but their hands are outside hulls).
+- Fixed inability to undo nudging entities with arrow keys in the sub editor.
+- Fixed adding water to newly added hulls not working in the sub editor until the sub is saved and loaded.
+- Fixed monsters sometimes spawning near the enemy submarine when there's a sub-vs-sub mission active (sometimes leading to the mission completing by itself when the monsters manage to take down the sub).
+- Fixed items such as the "diver's remains" loot appearing on sonar despite being in a monster's inventory. More specifically, affected items with a SonarSize greater than 0.
+- Fixed tooltips not refreshing on the affliction icons above the character portrait (meaning if the strength of the affliction changed, changing the description, the old description would still appear in the tooltip).
+- Fixed "eliminate thalamus" mission not working in MP's mission mode unless the difficulty is set above 50.
+- Fixed outpost NPCs panicking and calling security when they saw you dragging a dead pet - they should only do so if you're dragging another outpost NPC's corpse.
+- Fixed purchasing genes when your inventory is full causing the genes to automatically combine with any genes in your inventory.
+- Fixed NPCs that are configured to dual-wield weapons (e.g. some elite bandits) only equipping one of the weapons.
+- Fixed pumps calculating the desired water level incorrectly for linked hulls when controlled via the "set_target_level" input.
+- Fixed variants of husk infection always causing the "you try to scream but no sound comes out" message to pop up, even if the affliction doesn't prevent speaking (e.g. husk symbiosis).
+- Fixed ability to aim with the rifle scope when you're stunned/unconscious.
+- Fixed circuit boxes not saving the wires if there's no components in the box.
+- Fixed wires not getting transferred when swapping e.g. a blank loader to a flak cannon loader (or more specifically, to any loader with differently named connections) in the mission mode.
+- Fixed fabricators showing thalamus veins as suitable materials for items that require a wire as a material.
+- Fixed assigning a specific character to operate turrets throwing a console error ("Controller not specified") when there's only one turret in the sub.
+- Fixed swarm feeders, or other monsters that can latch on to characters, deattaching when you ragdoll.
+- Fixed monsters becoming unable to run (or swim fast) after they've used a rope attack (e.g. latcher's tongue or the fractal guardian's harpoon).
+- Fixed machines (e.g. fractal guardians, defense bot) not being immune to the "infected wound" affliction.
+- Fixed outpost events that should spawn things in mines often spawning them in some random module instead (e.g. the mudraptor eggs in the "occupational hazards" event).
+- Fixed portable pump working without power.
+- Fixed hidden missions showing up in the scrolling text that appears at the top of the screen at the start of a round.
+- Fixed traveling tradesman talent giving a larger-than-intended sale price bonus for certain items. More specifically, it gave the 20% bonus for each tag the item had.
+- Fixed icons of all afflictions (even hidden ones) briefly appearing above the health bar when a character dies.
+- Fixed docking port staying open if you leave a level with some non-persistent sub (e.g. respawn shuttle or an enemy sub) docked to it.
+          </Text>   
+
+          <Text relativesize="0.95,0.0" color="255,255,255,255">Modding:</Text>
+          <Text relativesize="0.95,0.0" font="smallfont">
+- Support for defining mission variants (the same way as e.g. item or character variants): allows creating variants of missions that change certain properties of the base mission without having to redefine the whole XML.
+- Fixed ExplosionRadiusMultiplier not affecting the range of damage done to characters.
+- Fixed items updating in preloaded characters' inventories. Meant that e.g. characters with a Disposable Diving Suit would appear to spawn with the suit already degraded or broken.
+- Fixed fabricator icons using the inventory icon color even if the item has no inventory icon and uses the normal sprite (and its color) instead.
+- Fixed crashing when an item fails to play a looping, streamed sound (e.g. because the maximum number of instances of that sound is already playing). Did not seem to occur in the vanilla game.
+- Added support for configuring monsters as "multiplayeronly" in NestMission and MonsterMission (this worked in AbandonedOutpostMission and SalvageMission already, just hadn't been implemented here). 
+- Fixed StatusEffect's Equip attribute only working if the item spawns in ThisInventory (not when it spawns it e.g. in SameInventory).
+- Improved reactor modding compatibility: added the tag "reactoritem" as a containable item to allow items other than fuel to be contained.
+- Fixed assault rifle defining the required ammo using the identifier "assaultriflemagazine" instead of the tag "assaultrifleammo", making it difficult to add new types of ammo for the weapon.
+- Fixed fabrication being a lot faster than intended (= a lot faster than the RequiredTime set in XML) if there's no skill requirements. 
+- Fixes characters never being considered "in water" for the first frame after they spawn, causing NotInWater effects to trigger on monsters spawning outside.
+- When swapping a turret, the old turret's HudTint value is transferred to the new one.
+- Fixed pump particles getting rotated incorrectly on mirrored pumps.
+- Better Research Station modding compatibility: 
+- Added smallitem and mediumitem as containables to give more flexibility on what items can be put inside.
+- Increased the number of output slots to 3 to support recipes that produce more than 1 item, and to prevent from items falling out if the input is invalid and gets moved to the output slots.
+- Fixed crashing when applying an affliction's status effects causes other afflictions to apply their status effects.
+- Added a new "AffectedByAttackMultipliers" property to afflictions: can be used to prevent specific afflictions from being affected by Attack's damage multipliers. Buffs aren't affected by default.
+- Added a new "VitalityLossRequiredForTreatment" property to afflictions: can be used to make bots treat afflictions even if the affliction doesn't cause vitality loss.
+- Added a new "CanGiveMedicalSkill" property to StatusEffects: can be used to prevent the effect from giving the user medical skill, even if it causes healing.
+- Made missions' SideObjective setting more useful for modders: previously all it did was affecting which beacon and hunting grounds missions can get "spontaneously" selected for levels with beacons and hunting grounds. Now all side objectives available in a level are automatically selected, without having to manually select them in the mission selection UI.
+- Set mantis's group to "mantisoid" and watcher's to "watcheroid" (doesn't do anything in the vanilla game but useful for mods).
+          </Text>        
+          
+          
+        </GUILayoutGroup>
+      </GUIFrame>
+      </GUIListBox>
+    </Accordion>
+
+    <Accordion text="Want to test unreleased content?" relativesize="0.6,0.04" style="MainMenuNotificationButton" openOnTop="true">
+      <!--<Conditional mingameversion="0.16.2.0" buildconfiguration="release" /> -->
+      <!--<GUIFrame resizetofitchildren="true" relativeresizescale="1.05,1.0" relativesize="1.0,1.0" style="TextFrame" anchor="TopRight">-->
+      <GUIListBox ishorizontal="false" relativesize="1.0,0.35" pivot="TopRight" anchor="BottomRight">
+        <GUIFrame resizetofitchildren="true" relativeresizescale="1.05,1.0" relativesize="1.0,1.0" anchor="TopCenter" style="TextFrame">
+          <GUILayoutGroup resizetofitchildren="true" relativesize="0.95,1.0" anchor="TopCenter" childanchor="TopCenter">
+            <!-- spacing -->
+            <GUILayoutGroup relativesize="0.95,0.05" anchor="TopCenter" childanchor="TopCenter"/>
+            <Text relativesize="0.95,0.0" color="255,255,255,255">About the unstable test version</Text>
+            <Text relativesize="0.95,0.0" font="smallfont">
+Did you know you can try out patches and updates in the making and give us feedback even before new versions are released? The experimental Barotrauma Unstable is available to everyone who owns Barotrauma on Steam and receives frequent updates as we work on new releases for the game. Find out more about the Unstable version by clicking the following link:
+            </Text>
+            <Link relativesize="0.95,0.0" color="255,255,255,255" text="Learn more" style="GUIButtonSmall" url="https://steamcommunity.com/app/602960/discussions/5/4015478340409607066/" />
+          </GUILayoutGroup>
+        </GUIFrame>
+      </GUIListBox>
+    </Accordion>
+
+    <GUIImage texture="Content/UI/Server/PlaystyleSerious.png" relativesize="0.8,0.08" sourcerect="0,0,1920,768" scaletofit="ScaleToFitLargestExtent"
+              identifier="reviewnotification">
+          <Conditional identifierdismissed="reviewnotification" mingamelaunches="20" buildconfiguration="release" />
+      <Link relativesize="1.01,1.05" style="MainMenuNotificationButtonLarge"
+            identifier="reviewnotification"
+            autoscalehorizontal="true"
+            text="Are you enjoying Barotrauma?\nPlease give us your honest review on Steam!"
+            tooltip="You seem to have launched Barotrauma quite a few times, and we hope you're enjoying it! Please consider reviewing the game on Steam if you haven't already. In the review, you can tell us and other players what's best and worst about the game. We love hearing what players think of Barotrauma, and reviews also help us get more visibility on Steam."
+            url="https://store.steampowered.com/app/602960/Barotrauma/">
+      </Link>
+    </GUIImage>
+
+    <GUIImage url="https://barotraumagame.com/gamedata/supporterpack_banner.png" relativesize="0.8,0.08" scaletofit="ScaleToFitLargestExtent"
+            identifier="supporterpacknotification">
+        <Conditional identifierdismissed="supporterpacknotification" appnotsubscribed="1197650" mingamelaunches="5" buildconfiguration="release" />
+      <Link relativesize="1.01,1.05" style="MainMenuNotificationButtonLarge"
+            identifier="supporterpacknotification"
+            autoscalehorizontal="true"
+            text="Want to support the development and get extra lore?\nCheck out the Barotrauma Supporter Pack!"
+            tooltip="If you are enjoying the game and would like to give some extra support to the development, consider getting the Barotrauma Supporter Pack, a package of extra stories, artwork and music for the biggest fans on Europa."
+            url="https://store.steampowered.com/app/1197650/Barotrauma__Supporter_Pack/">
+      </Link>
+    </GUIImage>
+  
+  </GUILayoutGroup>
+  
+</Menu>
