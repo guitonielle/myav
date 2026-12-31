@@ -1,0 +1,1635 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Randomevents>
+  <EventPrefabs>
+    <!-- ****************************************************************************************************************************************************** -->
+    <!-- Core gameplay events, without which the game wouldn't progress/function as normal, such as unlocking paths -->
+    <!-- ****************************************************************************************************************************************************** -->
+
+    <!-- No longer used in the vanilla content -->
+    <ScriptedEvent identifier="forcebeaconmission" requirebeaconstation="True">
+      <MissionAction missiontag="specialbeaconmission" />
+    </ScriptedEvent>
+
+    <!--"Unlock Path"-->
+    <ScriptedEvent identifier="unlockpathgeneric" commonness="0" unlockpathevent="true">
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="watchman" targettag="unlockpathnpc" spawnlocation="Outpost" spawnpointtag="unlockpath" spawnpointtype="human" />
+
+      <Label name="retry" />
+      <ClearTagAction tag="player" />
+      <ConversationAction text="EventText.unlockpathgeneric.start" speakertag="unlockpathnpc" invokertag="player" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry" />
+
+      <CheckReputationAction targettype="faction" identifier="coalition" condition="gte 30">
+        <Success>
+          <ConversationAction text="EventText.unlockpathgeneric.c1" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" EndEventIfInterrupted="false" />
+          <UnlockPathAction />
+        </Success>
+        <Failure>
+          <ConversationAction text="EventText.unlockpathgeneric.c2" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry">
+            <Option text="EventText.unlockpathgeneric.o1">
+              <CheckMoneyAction amount="2000">
+                <Success>
+                  <MoneyAction amount="-2000" />
+                  <UnlockPathAction />
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathgeneric.o1.c1" eventsprite="captain" />
+                </Success>
+                <Failure>
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathgeneric.nomoney" eventsprite="captain" EndEventIfInterrupted="false" />
+                  <GoTo name="retry" />
+                </Failure>
+              </CheckMoneyAction>
+            </Option>
+            <Option text="EventText.unlockpathgeneric.o2">
+              <ConversationAction speakertag="unlockpathnpc" ForceSay="true"  waitforinteraction="false" targettag="player" text="EventText.unlockpathgeneric.o2.c1" eventsprite="captain" EndEventIfInterrupted="false" />
+              <GoTo name="retry" />
+            </Option>
+          </ConversationAction>
+        </Failure>
+      </CheckReputationAction>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="unlockpathcoldcaverns" commonness="1" unlockpathevent="true" unlockpathtooltip="lockedpathtooltipcoalitionreputation" unlockpathreputation="20" faction="coalition" biome="coldcaverns">
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="watchman" targettag="unlockpathnpc" spawnlocation="Outpost" spawnpointtag="unlockpath" spawnpointtype="human" />
+
+      <Label name="retry" />
+      <ClearTagAction tag="player" />
+      <ConversationAction text="EventText.unlockpathgeneric.start" speakertag="unlockpathnpc" invokertag="player" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry" />
+
+      <CheckReputationAction targettype="faction" identifier="coalition" condition="gte 20">
+        <Success>
+          <ConversationAction text="EventText.unlockpathcoldcaverns.c1" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" EndEventIfInterrupted="false" />
+          <UnlockPathAction />
+        </Success>
+        <Failure>
+          <ConversationAction text="EventText.unlockpathcoldcaverns.c2" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry">
+            <Option text="EventText.unlockpathcoldcaverns.o1">
+              <CheckMoneyAction amount="2000">
+                <Success>
+                  <MoneyAction amount="-2000" />
+                  <UnlockPathAction />
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathcoldcaverns.o1.c1" eventsprite="captain" />
+                </Success>
+                <Failure>
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathcoldcaverns.o1.nomoney" eventsprite="captain" EndEventIfInterrupted="false" />
+                  <GoTo name="retry" />
+                </Failure>
+              </CheckMoneyAction>
+            </Option>
+            <Option text="EventText.unlockpath.refusebribe">
+              <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathcoldcaverns.o2.c1" eventsprite="captain" EndEventIfInterrupted="false" />
+              <GoTo name="retry" />
+            </Option>
+          </ConversationAction>
+        </Failure>
+      </CheckReputationAction>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="unlockpatheuropanridge" commonness="1" unlockpathevent="true" unlockpathtooltip="lockedpathtooltipcoalitionreputation" unlockpathreputation="40" faction="coalition" biome="europanridge">
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="watchman" targettag="unlockpathnpc" spawnlocation="Outpost" spawnpointtag="unlockpath" spawnpointtype="human" />
+
+      <Label name="retry" />
+      <ClearTagAction tag="player" />
+      <ConversationAction text="EventText.unlockpathgeneric.start" speakertag="unlockpathnpc" invokertag="player" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry" />
+
+      <CheckReputationAction targettype="faction" identifier="coalition" condition="gte 40">
+        <Success>
+          <ConversationAction text="EventText.unlockpatheuropanridge.c1" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" EndEventIfInterrupted="false" />
+          <UnlockPathAction />
+        </Success>
+        <Failure>
+          <ConversationAction text="EventText.unlockpatheuropanridge.c2" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry">
+            <Option text="EventText.unlockpatheuropanridge.o1">
+              <CheckMoneyAction amount="4000">
+                <Success>
+                  <MoneyAction amount="-4000" />
+                  <UnlockPathAction />
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpatheuropanridge.o1.c1" eventsprite="captain" />
+                </Success>
+                <Failure>
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpatheuropanridge.o1.nomoney" eventsprite="captain" EndEventIfInterrupted="false" />
+                  <GoTo name="retry" />
+                </Failure>
+              </CheckMoneyAction>
+            </Option>
+            <Option text="EventText.unlockpath.refusebribe">
+              <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpatheuropanridge.o2.c1" eventsprite="captain" EndEventIfInterrupted="false" />
+              <GoTo name="retry" />
+            </Option>
+          </ConversationAction>
+        </Failure>
+      </CheckReputationAction>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="unlockpathaphoticplateau" commonness="1" unlockpathevent="true" unlockpathtooltip="lockedpathtooltipcoalitionreputation" unlockpathreputation="60" faction="coalition" biome="theaphoticplateau">
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="watchman" targettag="unlockpathnpc" spawnlocation="Outpost" spawnpointtag="unlockpath" spawnpointtype="human" />
+
+      <Label name="retry" />
+      <ClearTagAction tag="player" />
+      <ConversationAction text="EventText.unlockpathgeneric.start" speakertag="unlockpathnpc" invokertag="player" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry" />
+
+      <CheckReputationAction targettype="faction" identifier="coalition" condition="gte 60">
+        <Success>
+          <ConversationAction text="EventText.unlockpathaphoticplateau.c1" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" EndEventIfInterrupted="false" />
+          <UnlockPathAction />
+        </Success>
+        <Failure>
+          <ConversationAction text="EventText.unlockpathaphoticplateau.c2" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry">
+            <Option text="EventText.unlockpathaphoticplateau.o1">
+              <CheckMoneyAction amount="8000">
+                <Success>
+                  <MoneyAction amount="-8000" />
+                  <UnlockPathAction />
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathaphoticplateau.o1.c1" eventsprite="captain" />
+                </Success>
+                <Failure>
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathaphoticplateau.o1.nomoney" eventsprite="captain" EndEventIfInterrupted="false" />
+                  <GoTo name="retry" />
+                </Failure>
+              </CheckMoneyAction>
+            </Option>
+            <Option text="EventText.unlockpath.refusebribe">
+              <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathaphoticplateau.o2.c1" eventsprite="captain" EndEventIfInterrupted="false" />
+              <GoTo name="retry" />
+            </Option>
+          </ConversationAction>
+        </Failure>
+      </CheckReputationAction>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="unlockpathgreatsea" commonness="1" unlockpathevent="true" unlockpathtooltip="lockedpathtooltipcoalitionreputation" unlockpathreputation="60" faction="coalition" biome="thegreatsea">
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="watchman" targettag="unlockpathnpc" spawnlocation="Outpost" spawnpointtag="unlockpath" spawnpointtype="human" />
+
+      <Label name="retry" />
+      <ClearTagAction tag="player" />
+      <ConversationAction text="EventText.unlockpathgeneric.start" speakertag="unlockpathnpc" invokertag="player" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry" />
+
+      <CheckReputationAction targettype="faction" identifier="coalition" condition="gte 60">
+        <Success>
+          <ConversationAction text="EventText.unlockpathgreatsea.c1" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" EndEventIfInterrupted="false" />
+          <UnlockPathAction />
+        </Success>
+        <Failure>
+          <ConversationAction text="EventText.unlockpathgreatsea.c2" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry">
+            <Option text="EventText.unlockpathgreatsea.o1">
+              <CheckMoneyAction amount="16000">
+                <Success>
+                  <MoneyAction amount="-16000" />
+                  <UnlockPathAction />
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathgreatsea.o1.c1" eventsprite="captain" />
+                </Success>
+                <Failure>
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathgreatsea.o1.nomoney" eventsprite="captain" EndEventIfInterrupted="false" />
+                  <GoTo name="retry" />
+                </Failure>
+              </CheckMoneyAction>
+            </Option>
+            <Option text="EventText.unlockpath.refusebribe">
+              <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathgreatsea.o2.c1" eventsprite="captain" EndEventIfInterrupted="false" />
+              <GoTo name="retry" />
+            </Option>
+          </ConversationAction>
+        </Failure>
+      </CheckReputationAction>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="unlockpathcoldcavernsseparatists" commonness="1" unlockpathevent="true" unlockpathtooltip="lockedpathtooltipseparatistreputation" unlockpathreputation="20" faction="separatists" biome="coldcaverns">
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="watchmanseparatist" targettag="unlockpathnpc" spawnlocation="Outpost" spawnpointtag="unlockpath" spawnpointtype="human" />
+
+      <Label name="retry" />
+      <ClearTagAction tag="player" />
+      <ConversationAction text="EventText.unlockpathgeneric.start" speakertag="unlockpathnpc" invokertag="player" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry" />
+
+      <CheckReputationAction targettype="faction" identifier="separatists" condition="gte 20">
+        <Success>
+          <ConversationAction text="EventText.unlockpathcoldcavernsseparatists.c1" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" EndEventIfInterrupted="false" />
+          <UnlockPathAction />
+        </Success>
+        <Failure>
+          <ConversationAction text="eventtext.unlockpathcoldcavernsseparatists.c2" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry">
+            <Option text="EventText.unlockpathcoldcaverns.o1">
+              <CheckMoneyAction amount="2000">
+                <Success>
+                  <MoneyAction amount="-2000" />
+                  <UnlockPathAction />
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="eventtext.unlockpathcoldcavernsseparatists.o1.c1" eventsprite="captain" />
+                </Success>
+                <Failure>
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="eventtext.unlockpathcoldcavernsseparatists.o1.nomoney" eventsprite="captain" EndEventIfInterrupted="false" />
+                  <GoTo name="retry" />
+                </Failure>
+              </CheckMoneyAction>
+            </Option>
+            <Option text="EventText.unlockpath.refusebribe">
+              <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="eventtext.unlockpathcoldcavernsseparatists.o2.c1" eventsprite="captain" EndEventIfInterrupted="false" />
+              <GoTo name="retry" />
+            </Option>
+          </ConversationAction>
+        </Failure>
+      </CheckReputationAction>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="unlockpatheuropanridgeseparatists" commonness="1" unlockpathevent="true" unlockpathtooltip="lockedpathtooltipseparatistreputation" unlockpathreputation="40" faction="separatists" biome="europanridge">
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="watchmanseparatist" targettag="unlockpathnpc" spawnlocation="Outpost" spawnpointtag="unlockpath" spawnpointtype="human" />
+
+      <Label name="retry" />
+      <ClearTagAction tag="player" />
+      <ConversationAction text="EventText.unlockpathgeneric.start" speakertag="unlockpathnpc" invokertag="player" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry" />
+
+      <CheckReputationAction targettype="faction" identifier="separatists" condition="gte 40">
+        <Success>
+          <ConversationAction text="eventtext.unlockpatheuropanridgeseparatists.c1" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" EndEventIfInterrupted="false" />
+          <UnlockPathAction />
+        </Success>
+        <Failure>
+          <ConversationAction text="EventText.unlockpatheuropanridge.c2" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry">
+            <Option text="EventText.unlockpatheuropanridge.o1">
+              <CheckMoneyAction amount="4000">
+                <Success>
+                  <MoneyAction amount="-4000" />
+                  <UnlockPathAction />
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpatheuropanridge.o1.c1" eventsprite="captain" />
+                </Success>
+                <Failure>
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpatheuropanridge.o1.nomoney" eventsprite="captain" EndEventIfInterrupted="false" />
+                  <GoTo name="retry" />
+                </Failure>
+              </CheckMoneyAction>
+            </Option>
+            <Option text="EventText.unlockpath.refusebribe">
+              <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpatheuropanridge.o2.c1" eventsprite="captain" EndEventIfInterrupted="false" />
+              <GoTo name="retry" />
+            </Option>
+          </ConversationAction>
+        </Failure>
+      </CheckReputationAction>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="unlockpathaphoticplateauseparatists" commonness="1" unlockpathevent="true" unlockpathtooltip="lockedpathtooltipseparatistreputation" unlockpathreputation="60" faction="separatists" biome="theaphoticplateau">
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="watchmanseparatist" targettag="unlockpathnpc" spawnlocation="Outpost" spawnpointtag="unlockpath" spawnpointtype="human" />
+
+      <Label name="retry" />
+      <ClearTagAction tag="player" />
+      <ConversationAction text="EventText.unlockpathgeneric.start" speakertag="unlockpathnpc" invokertag="player" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry" />
+
+      <CheckReputationAction targettype="faction" identifier="separatists" condition="gte 60">
+        <Success>
+          <ConversationAction text="EventText.unlockpathaphoticplateauseparatists.c1" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" EndEventIfInterrupted="false" />
+          <UnlockPathAction />
+        </Success>
+        <Failure>
+          <ConversationAction text="EventText.unlockpathaphoticplateau.c2" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry">
+            <Option text="EventText.unlockpathaphoticplateau.o1">
+              <CheckMoneyAction amount="8000">
+                <Success>
+                  <MoneyAction amount="-8000" />
+                  <UnlockPathAction />
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="eventtext.unlockpathaphoticplateauseparatists.o1.c1" eventsprite="captain" />
+                </Success>
+                <Failure>
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathaphoticplateau.o1.nomoney" eventsprite="captain" EndEventIfInterrupted="false" />
+                  <GoTo name="retry" />
+                </Failure>
+              </CheckMoneyAction>
+            </Option>
+            <Option text="EventText.unlockpath.refusebribe">
+              <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathaphoticplateau.o2.c1" eventsprite="captain" EndEventIfInterrupted="false" />
+              <GoTo name="retry" />
+            </Option>
+          </ConversationAction>
+        </Failure>
+      </CheckReputationAction>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="unlockpathgreatseaseparatists" commonness="1" unlockpathevent="true" unlockpathtooltip="lockedpathtooltipseparatistreputation" unlockpathreputation="60" faction="separatists" biome="thegreatsea">
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="watchmanseparatist" targettag="unlockpathnpc" spawnlocation="Outpost" spawnpointtag="unlockpath" spawnpointtype="human" />
+
+      <Label name="retry" />
+      <ClearTagAction tag="player" />
+      <ConversationAction text="EventText.unlockpathgeneric.start" speakertag="unlockpathnpc" invokertag="player" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry" />
+      
+      <CheckReputationAction targettype="faction" identifier="separatists" condition="gte 60">
+        <Success>
+          <ConversationAction text="eventtext.unlockpathgreatseaseparatists.c1" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" EndEventIfInterrupted="false" />
+          <UnlockPathAction />
+        </Success>
+        <Failure>
+          <ConversationAction text="EventText.unlockpathgreatsea.c2" ForceSay="true" speakertag="unlockpathnpc" targettag="player" waitforinteraction="false" dialogtype="Regular" eventsprite="captain" InterruptedGotoLabel="retry">
+            <Option text="EventText.unlockpathgreatsea.o1">
+              <CheckMoneyAction amount="16000">
+                <Success>
+                  <MoneyAction amount="-16000" />
+                  <UnlockPathAction />
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathgreatsea.o1.c1" eventsprite="captain" />
+                </Success>
+                <Failure>
+                  <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathgreatsea.o1.nomoney" eventsprite="captain" EndEventIfInterrupted="false" />
+                  <GoTo name="retry" />
+                </Failure>
+              </CheckMoneyAction>
+            </Option>
+            <Option text="EventText.unlockpath.refusebribe">
+              <ConversationAction speakertag="unlockpathnpc" ForceSay="true" waitforinteraction="false" targettag="player" text="EventText.unlockpathgreatsea.o2.c1" eventsprite="captain" EndEventIfInterrupted="false" />
+              <GoTo name="retry" />
+            </Option>
+          </ConversationAction>
+        </Failure>
+      </CheckReputationAction>
+    </ScriptedEvent>
+
+    <!-- LEGACY: This is here (for now) only in order to not break existing saves -->
+    <ScriptedEvent identifier="healreaperstax" commonness="100">
+      <WaitAction time="5" />
+      <TagAction criteria="crew" tag="crew" />
+      <!-- one of the players needs to have the reaper's tax affliction for the event to do anything -->
+      <CheckAfflictionAction identifier="reaperstax" targettag="crew">
+        <Success>
+          <ConversationAction text="EventText.healreaperstax.c1" speakertag="outpostdoctor" invokertag="patient" endeventifinterrupted="false" dialogtype="Regular" eventsprite="redbluebottles"/>
+          <CheckAfflictionAction identifier="reaperstax" targettag="patient">
+            <Success>
+              <ConversationAction text="EventText.healreaperstax.c2" speakertag="outpostdoctor" waitforinteraction="false" targettag="patient" endeventifinterrupted="false" dialogtype="Regular" eventsprite="redbluebottles">
+                <Option text="EventText.healreaperstax.o1" endconversation="true">
+                  <CheckMoneyAction amount="1000" endconversation="true">
+                    <Success endconversation="true">
+                      <MoneyAction amount="-1000" />
+                      <AfflictionAction affliction="reaperstax" strength="-100" targettag="patient" />
+                      <TriggerEventAction identifier="healreaperstax" />
+                    </Success>
+                    <Failure endconversation="true">
+                      <ConversationAction speakertag="outpostdoctor" waitforinteraction="false" targettag="patient" text="EventText.healreaperstax.o1.nomoney" eventsprite="redbluebottles" />
+                      <TriggerEventAction identifier="healreaperstax" />
+                    </Failure>
+                  </CheckMoneyAction>
+                </Option>
+                <Option text="EventText.healreaperstax.o2" endconversation="true">
+                  <TriggerEventAction identifier="healreaperstax" />
+                </Option>
+              </ConversationAction>
+            </Success>
+            <Failure endconversation="true">
+              <TriggerEventAction identifier="healreaperstax" />
+            </Failure>
+          </CheckAfflictionAction>
+        </Success>
+        <Failure />
+      </CheckAfflictionAction>
+    </ScriptedEvent>
+
+    <!-- ****************************************************************************************************************************************************** -->
+    <!-- Main story events, f.e. end-game and lore related. -->
+    <!-- ****************************************************************************************************************************************************** -->
+
+    <!--Prophet of Sierpinsk-->
+    <ScriptedEvent identifier="prophetofsierpinsk" commonness="0">
+      <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="prophetofsierpinsk" targettag="prophet" spawnpointtag="saferoom" spawnlocation="beaconstation" requirespawnpointtag="true" />
+      <TagAction criteria="player" tag="player" />
+      <NPCWaitAction npctag="prophet" wait="true" AbandonOnReset="false" />
+      <Label name="beginning" />
+      <ClearTagAction tag="triggerer_player" />
+      <ConversationAction text="EventText.prophetofsierpinsk.c1" ForceSay="true" speakertag="prophet" invokertag="triggerer_player" eventsprite="officeinside" InterruptedGotoLabel="beginning">
+        <Option text="EventText.prophetofsierpinsk.o1" ForceSay="true">
+          <ConversationAction text="EventText.prophetofsierpinsk.o1.c1" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+            <Option text="eventtext.generic.continue">
+              <ConversationAction text="EventText.prophetofsierpinsk.o1.c1.c1" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                <Option text="EventText.prophetofsierpinsk.o1.c1.o1" ForceSay="true">
+                  <ConversationAction text="EventText.prophetofsierpinsk.o1.c1.o1.c1" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                    <Option text="EventText.prophetofsierpinsk.o1.c1.o1.o1" ForceSay="true">
+                      <GoTo name="explain" endconversation="false" />
+                    </Option>
+                  </ConversationAction>
+                </Option>
+                <Option text="EventText.prophetofsierpinsk.o1.c1.o2" ForceSay="true">
+                  <ConversationAction text="EventText.prophetofsierpinsk.o1.c1.o2.c1" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                    <Option text="EventText.prophetofsierpinsk.o1.c1.o2.o1" ForceSay="true">
+                      <GoTo name="explain" endconversation="false" />
+                    </Option>
+                  </ConversationAction>
+                </Option>
+              </ConversationAction>
+              <Label name="explain" />
+              <ConversationAction text="EventText.prophetofsierpinsk.o1.c1.o2.c1.c1" ForceSay="true" speakertag="prophet" waitforinteraction="false" targettag="triggerer_player" eventsprite="officeinside" InterruptedGotoLabel="beginning">
+                <Option text="eventtext.generic.continue">
+                  <CheckDataAction identifier="nowayout_complete" condition="eq true">
+                    <Success>
+                      <ConversationAction text="EventText.prophetofsierpinsk.nowayoutcleared1" ForceSay="true" speakertag="prophet" waitforinteraction="false" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                        <Option text="EventText.prophetofsierpinsk.nowthatyoumentionloop" ForceSay="true">
+                          <ConversationAction text="EventText.prophetofsierpinsk.iknowher" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                            <Option text="eventtext.generic.continue">
+                              <ConversationAction text="EventText.prophetofsierpinsk.alternativeending1" ForceSay="true" targettag="triggerer_player" endconversation="true" EndEventIfInterrupted="false" />
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                      </ConversationAction>
+                    </Success>
+                    <Failure>
+                      <ConversationAction text="EventText.prophetofsierpinsk.o1.c1.o2.c1.c1.c1" ForceSay="true" speakertag="prophet" waitforinteraction="false" targettag="triggerer_player" endconversation="true" EndEventIfInterrupted="false" />
+                    </Failure>
+                  </CheckDataAction>
+                </Option>
+              </ConversationAction>
+            </Option>
+          </ConversationAction>
+        </Option>
+        <Option text="EventText.prophetofsierpinsk.o2">
+          <ConversationAction text="EventText.prophetofsierpinsk.o2.c1" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+            <Option text="EventText.prophetofsierpinsk.o2.o1" ForceSay="true">
+              <ConversationAction text="EventText.prophetofsierpinsk.o2.o1.c1" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                <Option text="EventText.prophetofsierpinsk.o2.o1.o1" ForceSay="true">
+                  <ConversationAction text="EventText.prophetofsierpinsk.o2.o1.o1.c1" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                    <Option text="EventText.prophetofsierpinsk.o2.o1.o1.o1" ForceSay="true">
+                      <ConversationAction text="EventText.prophetofsierpinsk.o2.o1.o1.o1.c1" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                        <Option text="EventText.prophetofsierpinsk.o2.o1.o1.o1.o1" ForceSay="true">
+                          <CheckDataAction identifier="nowayout_complete" condition="eq true">
+                            <Success>
+                              <ConversationAction text="EventText.prophetofsierpinsk.nowayoutcleared2" ForceSay="true" speakertag="prophet" waitforinteraction="false" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                                <Option text="EventText.prophetofsierpinsk.nowthatyoumentionloop" ForceSay="true">
+                                  <ConversationAction text="EventText.prophetofsierpinsk.iknowher" ForceSay="true" targettag="triggerer_player" InterruptedGotoLabel="beginning">
+                                    <Option text="eventtext.generic.continue">
+                                      <ConversationAction text="EventText.prophetofsierpinsk.alternativeending2" ForceSay="true" targettag="triggerer_player" endconversation="true" EndEventIfInterrupted="false" />
+                                    </Option>
+                                  </ConversationAction>
+                                </Option>
+                              </ConversationAction>
+                            </Success>
+                            <Failure>
+                              <ConversationAction text="EventText.prophetofsierpinsk.o2.o1.o1.o1.o1.c1" ForceSay="true" speakertag="prophet" waitforinteraction="false" targettag="triggerer_player" endconversation="true" EndEventIfInterrupted="false" />
+                            </Failure>
+                          </CheckDataAction>
+                        </Option>
+                      </ConversationAction>
+                    </Option>
+                  </ConversationAction>
+                </Option>
+              </ConversationAction>
+            </Option>
+          </ConversationAction>
+        </Option>
+      </ConversationAction>
+      <NPCWaitAction npctag="prophet" wait="false" />
+    </ScriptedEvent>
+
+    <!--"Alien writing 1"-->
+    <ScriptedEvent identifier="alienwriting1" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <TagAction criteria="itemtag:alienwriting1" tag="alienwriting1" />
+      <Label name="writingstart" />
+      <ClearTagAction tag="triggerer_player" />
+      <TriggerAction target1tag="alienwriting1" target2tag="player" applytotarget2="triggerer_player" radius="150" waitforinteraction="true"/>
+      <CheckItemAction targettag="triggerer_player" itemidentifiers="alientranslator">
+        <Success>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start">
+            <Option text="eventtext.alienwriting.listen">
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.writingstart"/>
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.1_1"/>
+              <SetDataAction identifier="alien_writings_deciphered" value="true" />
+            </Option>
+            <Option text="eventtext.alienwriting.dontlisten" endconversation="true">
+              <GoTo name="writingstart" />
+            </Option>
+          </ConversationAction>
+          <GoTo name="writingstart" />
+        </Success>
+        <Failure>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start_alt" endconversation="true"/>
+          <GoTo name="writingstart" />
+        </Failure>
+      </CheckItemAction>
+    </ScriptedEvent>
+
+    <!--"Alien writing 2"-->
+    <ScriptedEvent identifier="alienwriting2" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <TagAction criteria="itemtag:alienwriting2" tag="alienwriting2" />
+      <Label name="writingstart" />
+      <ClearTagAction tag="triggerer_player" />
+      <TriggerAction target1tag="alienwriting2" target2tag="player" applytotarget2="triggerer_player" radius="150" waitforinteraction="true"/>
+      <CheckItemAction targettag="triggerer_player" itemidentifiers="alientranslator">
+        <Success>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start">
+            <Option text="eventtext.alienwriting.listen">
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.writingstart"/>
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.2_1"/>
+              <SetDataAction identifier="alien_writings_deciphered" value="true" />
+            </Option>
+            <Option text="eventtext.alienwriting.dontlisten" endconversation="true">
+              <GoTo name="writingstart" />
+            </Option>
+          </ConversationAction>
+          <GoTo name="writingstart" />
+        </Success>
+        <Failure>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start_alt" endconversation="true"/>
+          <GoTo name="writingstart" />
+        </Failure>
+      </CheckItemAction>
+    </ScriptedEvent>
+
+    <!--"Alien writing 3"-->
+    <ScriptedEvent identifier="alienwriting3" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <TagAction criteria="itemtag:alienwriting3" tag="alienwriting3" />
+      <Label name="writingstart" />
+      <ClearTagAction tag="triggerer_player" />
+      <TriggerAction target1tag="alienwriting3" target2tag="player" applytotarget2="triggerer_player" radius="150" waitforinteraction="true"/>
+      <CheckItemAction targettag="triggerer_player" itemidentifiers="alientranslator">
+        <Success>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start">
+            <Option text="eventtext.alienwriting.listen">
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.writingstart"/>
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.3_1"/>
+              <SetDataAction identifier="alien_writings_deciphered" value="true" />
+            </Option>
+            <Option text="eventtext.alienwriting.dontlisten" endconversation="true">
+              <GoTo name="writingstart" />
+            </Option>
+          </ConversationAction>
+          <GoTo name="writingstart" />
+        </Success>
+        <Failure>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start_alt" endconversation="true"/>
+          <GoTo name="writingstart" />
+        </Failure>
+      </CheckItemAction>
+    </ScriptedEvent>
+
+    <!--"Alien writing 4"-->
+    <ScriptedEvent identifier="alienwriting4" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <TagAction criteria="itemtag:alienwriting4" tag="alienwriting4" />
+      <Label name="writingstart" />
+      <ClearTagAction tag="triggerer_player" />
+      <TriggerAction target1tag="alienwriting4" target2tag="player" applytotarget2="triggerer_player" radius="150" waitforinteraction="true"/>
+      <CheckItemAction targettag="triggerer_player" itemidentifiers="alientranslator">
+        <Success>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start">
+            <Option text="eventtext.alienwriting.listen">
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.writingstart"/>
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.4_1"/>
+              <SetDataAction identifier="alien_writings_deciphered" value="true" />
+            </Option>
+            <Option text="eventtext.alienwriting.dontlisten" endconversation="true">
+              <GoTo name="writingstart" />
+            </Option>
+          </ConversationAction>
+          <GoTo name="writingstart" />
+        </Success>
+        <Failure>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start_alt" endconversation="true"/>
+          <GoTo name="writingstart" />
+        </Failure>
+      </CheckItemAction>
+    </ScriptedEvent>
+
+    <!--"Alien writing 5"-->
+    <ScriptedEvent identifier="alienwriting5" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <TagAction criteria="itemtag:alienwriting5" tag="alienwriting5" />
+      <Label name="writingstart" />
+      <ClearTagAction tag="triggerer_player" />
+      <TriggerAction target1tag="alienwriting5" target2tag="player" applytotarget2="triggerer_player" radius="150" waitforinteraction="true"/>
+      <CheckItemAction targettag="triggerer_player" itemidentifiers="alientranslator">
+        <Success>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start">
+            <Option text="eventtext.alienwriting.listen">
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.writingstart"/>
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.5_1"/>
+              <SetDataAction identifier="alien_writings_deciphered" value="true" />
+              <SetDataAction identifier="alien_writings_yohwey_deciphered" value="true" />
+            </Option>
+            <Option text="eventtext.alienwriting.dontlisten" endconversation="true">
+              <GoTo name="writingstart" />
+            </Option>
+          </ConversationAction>
+          <GoTo name="writingstart" />
+        </Success>
+        <Failure>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start_alt" endconversation="true"/>
+          <GoTo name="writingstart" />
+        </Failure>
+      </CheckItemAction>
+    </ScriptedEvent>
+
+    <!--"Alien writing 6"-->
+    <ScriptedEvent identifier="alienwriting6" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <TagAction criteria="itemtag:alienwriting6" tag="alienwriting6" />
+      <Label name="writingstart" />
+      <ClearTagAction tag="triggerer_player" />
+      <TriggerAction target1tag="alienwriting6" target2tag="player" applytotarget2="triggerer_player" radius="150" waitforinteraction="true"/>
+      <CheckItemAction targettag="triggerer_player" itemidentifiers="alientranslator">
+        <Success>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start">
+            <Option text="eventtext.alienwriting.listen">
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.writingstart"/>
+              <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.6_1"/>
+              <SetDataAction identifier="alien_writings_deciphered" value="true" />
+            </Option>
+            <Option text="eventtext.alienwriting.dontlisten" endconversation="true">
+              <GoTo name="writingstart" />
+            </Option>
+          </ConversationAction>
+          <GoTo name="writingstart" />
+        </Success>
+        <Failure>
+          <ConversationAction targettag="triggerer_player" text="eventtext.alienwriting.start_alt" endconversation="true"/>
+          <GoTo name="writingstart" />
+        </Failure>
+      </CheckItemAction>
+    </ScriptedEvent>
+
+    <!--"Ancient encounter"-->
+    <ScriptedEvent identifier="ancientencounter" commonness="100">
+      <WaitAction time="10" />
+      <ConversationAction text="EventText.ancientencounter.c1" eventsprite="Ancient1">
+        <Option text="EventText.ancientencounter.o1" ForceSay="true">
+          <ConversationAction text="EventText.ancientencounter.o1.c1" eventsprite="Ancient2">
+            <Option text="EventText.ancientencounter.o1.o1" ForceSay="true">
+              <ConversationAction text="EventText.ancientencounter.o1.o1.c1" eventsprite="Ancient2">
+                <Option text="EventText.ancientencounter.o1.o1.o1" ForceSay="true">
+                  <ConversationAction text="EventText.ancientencounter.o1.o1.o1.c1" eventsprite="Ancient2">
+                    <Option text="EventText.ancientencounter.o1.o1.o1.o1" ForceSay="true">
+                      <ConversationAction text="EventText.ancientencounter.o1.o1.o1.o1.c1" eventsprite="Ancient2">
+                        <Option text="EventText.ancientencounter.o1.o1.o1.o1.o1" ForceSay="true">
+                          <ConversationAction text="EventText.ancientencounter.o1.o1.o1.o1.o1.c1" eventsprite="Ancient2">
+                            <Option text="EventText.ancientencounter.o1.o1.o1.o1.o1.o1" ForceSay="true">
+                              <ConversationAction text="EventText.ancientencounter.o1.o1.o1.o1.o1.o1.c1" eventsprite="Ancient2">
+                                <Option text="EventText.ancientencounter.o1.o1.o1.o1.o1.o1.o1" ForceSay="true" endconversation="true" />
+                              </ConversationAction>
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                      </ConversationAction>
+                    </Option>
+                  </ConversationAction>
+                </Option>
+                <Option text="EventText.ancientencounter.o1.o1.o2" ForceSay="true">
+                  <ConversationAction text="EventText.ancientencounter.o1.o1.o2.c1" eventsprite="Ancient2">
+                    <Option text="EventText.ancientencounter.o1.o1.o1" ForceSay="true">
+                      <ConversationAction text="EventText.ancientencounter.o1.o1.o1.c1" eventsprite="Ancient2">
+                        <Option text="EventText.ancientencounter.o1.o1.o1.o1" ForceSay="true">
+                          <ConversationAction text="EventText.ancientencounter.o1.o1.o1.o1.c1" eventsprite="Ancient2">
+                            <Option text="EventText.ancientencounter.o1.o1.o1.o1.o1" ForceSay="true">
+                              <ConversationAction text="EventText.ancientencounter.o1.o1.o1.o1.o1.c1" eventsprite="Ancient2">
+                                <Option text="EventText.ancientencounter.o1.o1.o1.o1.o1.o1" ForceSay="true">
+                                  <ConversationAction text="EventText.ancientencounter.o1.o1.o1.o1.o1.o1.c1" eventsprite="Ancient2">
+                                    <Option text="EventText.ancientencounter.o1.o1.o1.o1.o1.o1.o1" ForceSay="true" endconversation="true" />
+                                  </ConversationAction>
+                                </Option>
+                              </ConversationAction>
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                      </ConversationAction>
+                    </Option>
+                  </ConversationAction>
+                </Option>
+              </ConversationAction>
+            </Option>
+          </ConversationAction>
+        </Option>
+      </ConversationAction>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="ancientencounterfinal" commonness="0">
+      <ConversationAction text="EventText.ancientencounterfinal" dialogtype="Regular" endconversation="true" eventsprite="Ancient2"/>
+    </ScriptedEvent>
+
+    <ScriptedEvent identifier="buttonpressed1" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <TagAction criteria="itemtag:alienentrancebutton" tag="alienentrancebutton" />
+      <TagAction criteria="itemtag:anomalydoor" tag="door" />
+      <TriggerAction target1tag="alienentrancebutton" target2tag="player" applytotarget2="triggerer_player" radius="500"/>
+      <Label name="retry" />
+      <WaitAction time="1" />
+      <CheckConditionalAction targettag="door" targetitemcomponent="Door" IsOpen="true" >
+        <Success>
+          <ConversationAction text="EventText.buttonpressed1.c1" dialogtype="Regular" endconversation="true"/>
+        </Success>
+        <Failure>
+          <Goto name="retry"/>
+        </Failure>
+      </CheckConditionalAction>
+    </ScriptedEvent>
+
+    <!-- Blast From The Past -->
+
+    <!--
+    Summary:
+    1. Meet the scientists trying to establish contact with the Earth
+    2. The player is presumed by the scientists to be here for museum tour / history lessons
+    3. Convo eventually leads to a new mission: go to New Iapetus to acquire funding for contacting earth from the Coalition leadership
+    -->
+    <ScriptedEvent identifier="blastfromthepast" commonness="100">
+      <SetDataAction identifier="educationalprogram_state" value="1" /><!-- Disable the educational program event if the player already visited Uusi-Turcu -->
+      
+      <CheckDataAction identifier="blastfromthepast_state" condition="lt 1">
+        <Success>
+          <TagAction criteria="player" tag="player" />
+          <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="grumpyresearcher" targettag="scientist_boris" spawnlocation="Outpost" targetmoduletags="researchmodule" SpawnPointTag="blastfrompast" offset="50" />
+          <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="cheerfulresearcher" targettag="scientist_jacob" spawnlocation="Outpost" targetmoduletags="researchmodule" SpawnPointTag="blastfrompast" offset="70" />
+          <NPCWaitAction npctag="scientist_boris" wait="true" AbandonOnReset="false" />
+          <NPCWaitAction npctag="scientist_jacob" wait="true" AbandonOnReset="false" />
+          <Label name="beginning" />
+          <ClearTagAction tag="triggerer_player" />
+          <ConversationAction text="EventText.blastfromthepast.c1" forcesay="true" speakertag="scientist_boris" invokertag="triggerer_player" eventsprite="Researcher_grumpy" InterruptedGotoLabel="beginning">
+            <Option text="EventText.blastfromthepast.o2" ForceSay="true">
+              <ConversationAction text="EventText.blastfromthepast.o2.c1" forcesay="true" targettag="triggerer_player" speakertag="scientist_jacob" waitforinteraction="false" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+                <Option text="EventText.blastfromthepast.o2.o1" ForceSay="true">
+                  <ConversationAction text="EventText.blastfromthepast.o2.o1.c1" forcesay="true" targettag="triggerer_player" speakertag="scientist_boris" waitforinteraction="false" eventsprite="Researcher_grumpy" InterruptedGotoLabel="beginning">
+                    <Option text="EventText.blastfromthepast.o3.o1" ForceSay="true">
+                      <ConversationAction text="EventText.blastfromthepast.o3.o1.c1" forcesay="true" targettag="triggerer_player" speakertag="scientist_boris" waitforinteraction="false" eventsprite="Researcher_grumpy" InterruptedGotoLabel="beginning">
+                        <Option text="EventText.blastfromthepast.addition1" ForceSay="true">
+                          <ConversationAction text="EventText.blastfromthepast.addition2" forcesay="true" targettag="triggerer_player" speakertag="scientist_boris" waitforinteraction="false" eventsprite="Researcher_grumpy" InterruptedGotoLabel="beginning">
+                            <Option text="Eventtext.generic.continue">
+                              <ConversationAction text="EventText.blastfromthepast.addition3" forcesay="true" targettag="triggerer_player" speakertag="scientist_jacob" waitforinteraction="false" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+                                <Option text="Eventtext.generic.continue">
+                                  <ConversationAction text="EventText.blastfromthepast.addition4" forcesay="true" targettag="triggerer_player" speakertag="scientist_boris" waitforinteraction="false" eventsprite="Researcher_grumpy" InterruptedGotoLabel="beginning">
+                                    <Option text="Eventtext.generic.continue">
+                                      <ConversationAction text="EventText.blastfromthepast.o3.o1.o1.c1" forcesay="true" targettag="triggerer_player" speakertag="scientist_jacob" waitforinteraction="false" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+                                        <Option text="Eventtext.generic.continue">
+                                          <ConversationAction text="EventText.blastfromthepast.o3.o1.o1.o1.c1" forcesay="true" targettag="triggerer_player" speakertag="scientist_jacob" waitforinteraction="false" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+                                            <Option text="EventText.blastfromthepast.o3.o1.o1.o1" ForceSay="true">
+                                              <GoTo name="continue2" endconversation="false" />
+                                            </Option>
+                                            <Option text="EventText.blastfromthepast.o3.o1.o1.o2" ForceSay="true">
+                                              <GoTo name="continue2" endconversation="false" />
+                                            </Option>
+                                          </ConversationAction>
+                                        </Option>
+                                      </ConversationAction>
+                                    </Option>
+                                    <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                                      <Goto name="beginning"/>
+                                    </Option>
+                                  </ConversationAction>
+                                </Option>
+                                <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                                  <Goto name="beginning"/>
+                                </Option>
+                              </ConversationAction>
+                            </Option>
+                            <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                              <Goto name="beginning"/>
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                        <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                          <Goto name="beginning"/>
+                        </Option>
+                      </ConversationAction>
+                    </Option>
+                    <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                      <Goto name="beginning"/>
+                    </Option>
+                  </ConversationAction>
+                </Option>
+                <Option text="EventText.blastfromthepast.o2.o2" ForceSay="true">
+                  <ConversationAction text="EventText.blastfromthepast.o2.o2.c1" targettag="triggerer_player" forcesay="true" speakertag="scientist_boris" waitforinteraction="false" eventsprite="researcher" InterruptedGotoLabel="beginning">
+                    <Option text="Eventtext.generic.continue">
+                      <GoTo name="continue1" endconversation="false" />
+                    </Option>
+                  </ConversationAction>
+                </Option>
+              </ConversationAction>
+            </Option>
+            <Option text="EventText.blastfromthepast.o1">
+              <GoTo name="continue1" endconversation="false" />
+            </Option>
+          </ConversationAction>
+          <Label name="continue1" />
+          <ConversationAction text="EventText.blastfromthepast.c2" targettag="triggerer_player" waitforinteraction="false" forcesay="true" speakertag="scientist_jacob" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+            <Option text="EventText.blastfromthepast.o3" ForceSay="true">
+              <ConversationAction text="EventText.blastfromthepast.o3.c1" targettag="triggerer_player" forcesay="true" speakertag="scientist_jacob" waitforinteraction="false" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+                <Option text="EventText.blastfromthepast.o3.o1" ForceSay="true">
+                  <ConversationAction text="EventText.blastfromthepast.o3.o1.c1" targettag="triggerer_player" forcesay="true" speakertag="scientist_boris" waitforinteraction="false" eventsprite="Researcher_grumpy" InterruptedGotoLabel="beginning">
+                    <Option text="EventText.blastfromthepast.addition1" ForceSay="true">
+                      <ConversationAction text="EventText.blastfromthepast.addition2" targettag="triggerer_player" forcesay="true" speakertag="scientist_boris" waitforinteraction="false" eventsprite="Researcher_grumpy" InterruptedGotoLabel="beginning">
+                        <Option text="Eventtext.generic.continue">
+                          <ConversationAction text="EventText.blastfromthepast.addition3" targettag="triggerer_player" forcesay="true" speakertag="scientist_jacob" waitforinteraction="false" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+                            <Option text="Eventtext.generic.continue">
+                              <ConversationAction text="EventText.blastfromthepast.addition4" targettag="triggerer_player" forcesay="true" speakertag="scientist_boris" waitforinteraction="false" eventsprite="Researcher_grumpy" InterruptedGotoLabel="beginning">
+                                <Option text="Eventtext.generic.continue">
+                                  <ConversationAction text="EventText.blastfromthepast.o3.o1.o1.c1" targettag="triggerer_player" forcesay="true" speakertag="scientist_jacob" waitforinteraction="false" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+                                    <Option text="Eventtext.generic.continue">
+                                      <ConversationAction text="EventText.blastfromthepast.o3.o1.o1.o1.c1" targettag="triggerer_player" forcesay="true" speakertag="scientist_jacob" waitforinteraction="false" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+                                        <Option text="EventText.blastfromthepast.o3.o1.o1.o1" ForceSay="true">
+                                          <GoTo name="continue2" endconversation="false" />
+                                        </Option>
+                                        <Option text="EventText.blastfromthepast.o3.o1.o1.o2" ForceSay="true">
+                                          <GoTo name="continue2" endconversation="false" />
+                                        </Option>
+                                      </ConversationAction>
+                                    </Option>
+                                  </ConversationAction>
+                                </Option>
+                                <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                                  <Goto name="beginning"/>
+                                </Option>
+                              </ConversationAction>
+                            </Option>
+                            <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                              <Goto name="beginning"/>
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                        <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                          <Goto name="beginning"/>
+                        </Option>
+                      </ConversationAction>
+                    </Option>
+                    <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                      <Goto name="beginning"/>
+                    </Option>
+                  </ConversationAction>
+                </Option>
+                <Option text="EventText.blastfromthepast.leave" ForceSay="true">
+                  <Goto name="beginning"/>
+                </Option>
+              </ConversationAction>
+            </Option>
+          </ConversationAction>
+          <Label name="continue2" />
+          <ConversationAction text="EventText.blastfromthepast.c3" targettag="triggerer_player" waitforinteraction="false" forcesay="true" speakertag="scientist_jacob" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+            <Option text="EventText.blastfromthepast.c3.o1" ForceSay="true"> 
+              <ConversationAction text="EventText.blastfromthepast.c3.o1.c1" targettag="triggerer_player" forcesay="true" speakertag="scientist_jacob" waitforinteraction="false" eventsprite="Researcher_jovial" InterruptedGotoLabel="beginning">
+                <Option text="EventText.blastfromthepast.o4" ForceSay="true">
+                  <GoTo name="continue3" endconversation="false" />
+                </Option>
+                <Option text="EventText.blastfromthepast.o5" ForceSay="true">
+                  <GoTo name="continue3" endconversation="false" />
+                </Option>
+              </ConversationAction>
+            </Option>
+          </ConversationAction>
+          <Label name="continue3" />
+          <ConversationAction text="EventText.blastfromthepast.c4" targettag="triggerer_player" waitforinteraction="false" forcesay="true" speakertag="scientist_boris" eventsprite="Researcher_grumpy" endconversation="true" EndEventIfInterrupted="false" />
+          <SetDataAction identifier="blastfromthepast_state" value="1" />
+
+          <NPCWaitAction npctag="scientist_boris" wait="false" />
+          <NPCWaitAction npctag="scientist_jacob" wait="false" />
+          <MissionAction missionidentifier="goto_newiapetus" locationtype="newiapetus" />
+        </Success>
+      </CheckDataAction>
+    </ScriptedEvent>
+
+    <!-- New Iapetus events -->
+    <!-- 
+    newiapetusevent_coalition Summary:
+    1. Meet Ignatius May in the admin office (or, if he was recruited, some replacement cousin)
+       - Greeting varies: 1. you already built up a reputation 2. you have not met before  3. you meet again
+    2. Option to ask for funding (if blast from the past was completed), otherwise allow the player to get some Coalition task (find separatists) or allow insulting Ignatius May (-Coalition rep, +Separatist rep).
+    3. Allow returning to Ignatius May and 'snitch' on Separatists once they have been found.
+    -->
+    <ScriptedEvent identifier="newiapetusevent_coalition" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="securitynpc[faction]" targettag="security" spawnlocation="Outpost" spawnpointtag="admin" />
+      <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="securitynpc[faction]" targettag="security" spawnlocation="Outpost" spawnpointtag="admin" />
+      <CheckDataAction identifier="coalitionspecialhire1_hired" condition="eq false">
+        <Success>
+          <CheckDataAction identifier="coalitionspecialhire1_dead" condition="eq true">
+            <Success>
+              <!-- dead = true, spawn cousin instead -->
+              <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="ignatiusmaycousin" targettag="coalitionleader" allowduplicates="false" spawnlocation="Outpost" spawnpointtag="admin" />
+            </Success>
+            <Failure>
+              <!-- dead = false, spawn Ignatius May -->
+              <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="ignatiusmay" targettag="coalitionleader" allowduplicates="false" spawnlocation="Outpost" spawnpointtag="admin" />
+              <SetDataAction identifier="coalitionspecialhire1_spawned" value="true" />
+            </Failure>
+          </CheckDataAction>
+        </Success>
+        <Failure>
+          <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="ignatiusmaycousin" targettag="coalitionleader" allowduplicates="false" spawnlocation="Outpost" spawnpointtag="admin" />
+        </Failure>
+      </CheckDataAction>
+      <NPCWaitAction npctag="coalitionleader" wait="true" AbandonOnReset="false" />
+      <NPCFollowAction npctag="security" targettag="coalitionleader" follow="true" AbandonOnReset="false" /><!-- Protect Ignatius / cousin-->
+      <Label name="eventstart" />
+      <ClearTagAction tag="invoker_player" />
+      <!-- - Greeting varies: 1. you already built up a reputation 2. you have not met before  3. you meet again -->
+      <CheckReputationAction targettype="faction" identifier="coalition" condition="gte 40">
+        <Success>
+          <ConversationAction text="EventText.newiapetusevent_coalition.c1" ForceSay="true" speakertag="coalitionleader" invokertag="invoker_player" eventsprite="Coalition" InterruptedGotoLabel="eventstart">
+            <Option text="EventText.generic.continue">
+              <GoTo name="continue1" endconversation="false" />
+            </Option>
+          </ConversationAction>
+        </Success>
+        <Failure>
+          <CheckDataAction identifier="newiapetus_coalitionevent_metbefore" condition="neq true">
+            <Success>
+              <ConversationAction text="EventText.newiapetusevent_coalition.c2" ForceSay="true" speakertag="coalitionleader" invokertag="invoker_player" eventsprite="Coalition" InterruptedGotoLabel="eventstart">
+                <Option text="EventText.generic.continue">
+                  <GoTo name="continue1" endconversation="false" />
+                </Option>
+              </ConversationAction>
+            </Success>
+            <Failure>
+              <ConversationAction text="EventText.newiapetusevent_coalition.c3" ForceSay="true" speakertag="coalitionleader" invokertag="invoker_player" eventsprite="Coalition" InterruptedGotoLabel="eventstart">
+                <Option text="EventText.generic.continue">
+                  <GoTo name="continue1" endconversation="false" />
+                </Option>
+              </ConversationAction>
+            </Failure>
+          </CheckDataAction>
+        </Failure>
+      </CheckReputationAction>
+      <Label name="continue1" />
+      <SetDataAction identifier="newiapetus_coalitionevent_metbefore" value="true" />
+      <!-- Has the player completed Blast From the Past and is expected to ask for funding?-->
+      <CheckDataAction identifier="blastfromthepast_state" condition="eq 1">
+        <Success>
+          <ConversationAction text="EventText.newiapetusevent_coalition.c4" ForceSay="true" speakertag="coalitionleader" waitforinteraction="false" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+            <Option text="EventText.newiapetusevent_coalition.o1" ForceSay="true" >
+              <ConversationAction text="EventText.newiapetusevent_coalition.o1.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                <Option text="EventText.generic.continue">
+                  <ConversationAction text="EventText.newiapetusevent_coalition.o1.o1.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                    <Option text="EventText.newiapetusevent_coalition.o1.o1.o1" ForceSay="true" >
+                      <!-- Give small reward -->
+                      <MoneyAction amount="100" />
+                      <ReputationAction targettype="Faction" identifier="coalition" increase="3" />
+                      <SetDataAction identifier="blastfromthepast_state" value="2" />
+                      <GoTo name="continue2" endconversation="false" />
+                    </Option>
+                  </ConversationAction>
+                </Option>
+              </ConversationAction>
+            </Option>
+          </ConversationAction>
+        </Success>
+      </CheckDataAction>
+      <!-- New Iapetus event: 'findterrorists' find separatist cell / their leader.
+           States:
+           0: not yet started
+           1: task accepted
+           10: task denied
+           20: task completed
+           21: reward received
+      -->
+      <Label name="continue2" />
+      <CheckDataAction identifier="newiapetus_findterrorists_state" condition="lt 1">
+        <Success>
+          <!-- Task never accepted nor denied yet - brief the player. -->
+          <ConversationAction text="EventText.newiapetusevent_coalition.c5" ForceSay="true" speakertag="coalitionleader" waitforinteraction="false" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+            <Option text="EventText.newiapetusevent_coalition.o2" ForceSay="true" >
+              <ConversationAction text="EventText.newiapetusevent_coalition.o2.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                <Option text="EventText.newiapetusevent_coalition.o2.o1" ForceSay="true" >
+                  <ConversationAction text="EventText.newiapetusevent_coalition.o2.o1.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                    <Option text="EventText.generic.continue">
+                      <ConversationAction text="EventText.newiapetusevent_coalition.o2.o1.o1.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                        <Option text="EventText.newiapetusevent_coalition.o2.o1.o1.o1" ForceSay="true" >
+                          <SetDataAction identifier="newiapetus_findterrorists_state" value="1" />
+                          <!-- Accepted -->
+                          <ReputationAction targettype="Faction" identifier="coalition" increase="1" />
+                          <GoTo name="remindplayeroftask" endconversation="false" />
+                        </Option>
+                        <Option text="EventText.newiapetusevent_coalition.o2.o1.o1.o2" ForceSay="true" endconversation="true">
+                          <SetDataAction identifier="newiapetus_findterrorists_state" value="10" />
+                          <!-- Refused, politely -->
+                        </Option>
+                      </ConversationAction>
+                    </Option>
+                  </ConversationAction>
+                </Option>
+                <Option text="EventText.newiapetusevent_coalition.o2.o2" ForceSay="true" endconversation="true">
+                  <ReputationAction targettype="Faction" identifier="coalition" increase="-10" />
+                  <SetDataAction identifier="newiapetus_findterrorists_state" value="10" />
+                  <!-- Refused, rudely -->
+                </Option>
+                <Option text="EventText.newiapetusevent_coalition.o2.o3" ForceSay="true" endconversation="true">
+                  <SetDataAction identifier="newiapetus_findterrorists_state" value="10" />
+                  <!-- Refused, politely -->
+                </Option>
+              </ConversationAction>
+            </Option>
+            <Option text="EventText.newiapetusevent_coalition.o3" ForceSay="true" endconversation="true">
+              <ReputationAction targettype="Faction" identifier="coalition" increase="-2" />
+              <SetDataAction identifier="newiapetus_findterrorists_state" value="10" />
+              <!-- Refused, semi-rudely -->
+            </Option>
+          </ConversationAction>
+        </Success>
+        <Failure>
+          <!-- Already completed or denied task. -->
+          <CheckDataAction identifier="newiapetus_findterrorists_state" condition="eq 10">
+            <Success>
+              <ConversationAction text="EventText.newiapetusevent_coalition.c6" ForceSay="true" speakertag="coalitionleader" waitforinteraction="false" eventsprite="Coalition" targettag="invoker_player">
+                <Option text="EventText.generic.walkaway" endconversation="true">
+                  <GoTo name="endevent" />
+                </Option>
+              </ConversationAction>
+            </Success>
+            <Failure>
+              <CheckDataAction identifier="newiapetus_findterrorists_state" condition="gte 20">
+                <Success>
+                  <ConversationAction text="EventText.newiapetusevent_coalition.c7" ForceSay="true" speakertag="coalitionleader" waitforinteraction="false" eventsprite="Coalition" targettag="invoker_player">
+                    <Option text="EventText.generic.walkaway" endconversation="true">
+                      <GoTo name="endevent" />
+                    </Option>
+                  </ConversationAction>
+                </Success>
+              </CheckDataAction>
+            </Failure>
+          </CheckDataAction>
+        </Failure>
+      </CheckDataAction>
+      <Label name="remindplayeroftask" />
+      <CheckDataAction identifier="newiapetus_findterrorists_state" condition="eq 1">
+        <Success>
+          <CheckDataAction identifier="newiapetus_separatistleaderkilled" condition="eq true">
+            <Success>
+              <ConversationAction text="EventText.newiapetusevent_coalition.c8" ForceSay="true" speakertag="coalitionleader" waitforinteraction="false" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                <Option text="EventText.newiapetusevent_coalition.o4" ForceSay="true">
+                  <SetDataAction identifier="newiapetus_findterrorists_state" value="10" />
+                  <!-- Refused, semi-rudely -->
+                  <ReputationAction targettype="Faction" identifier="coalition" increase="-10" />
+                  <ConversationAction text="EventText.newiapetusevent_coalition.o4.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player">
+                    <Option text="EventText.generic.walkaway" endconversation="true">
+                      <GoTo name="endevent" />
+                    </Option>
+                  </ConversationAction>
+                </Option>
+              </ConversationAction>
+            </Success>
+            <Failure>
+              <CheckDataAction identifier="newiapetus_seperatistleaderfound" condition="eq true">
+                <Success>
+                  <ConversationAction text="EventText.newiapetusevent_coalition.c8" ForceSay="true" speakertag="coalitionleader" waitforinteraction="false" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                    <Option text="EventText.newiapetusevent_coalition.o5" ForceSay="true">
+                      <ConversationAction text="EventText.newiapetusevent_coalition.o5.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                        <Option text="EventText.newiapetusevent_coalition.o5.o1" ForceSay="true">
+                          <ConversationAction text="EventText.newiapetusevent_coalition.o5.o1.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                            <Option text="EventText.newiapetusevent_coalition.o5.o1.o1" ForceSay="true">
+                              <SetDataAction identifier="newiapetus_findterrorists_state" value="20" />
+                              <!-- separatist identity given -->
+                              <GoTo name="debriefing" endconversation="false" />
+                            </Option>
+                            <Option text="EventText.newiapetusevent_coalition.o5.o1.o2" ForceSay="true">
+                              <ConversationAction text="EventText.newiapetusevent_coalition.o5.o1.o2.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                                <Option text="EventText.newiapetusevent_coalition.o5.o1.o1" ForceSay="true">
+                                  <SetDataAction identifier="newiapetus_findterrorists_state" value="20" />
+                                  <!-- separatist identity given -->
+                                  <GoTo name="debriefing" endconversation="false" />
+                                </Option>
+                                <Option text="EventText.newiapetusevent_coalition.o5.o1.o2.o1" ForceSay="true" endconversation="true">
+                                  <GoTo name="eventstart" />
+                                </Option>
+                                <Option text="EventText.newiapetusevent_coalition.o5.o1.o2.o2" ForceSay="true" endconversation="true">
+                                  <ReputationAction targettype="Faction" identifier="coalition" increase="-2" />
+                                  <SetDataAction identifier="newiapetus_findterrorists_state" value="10" />
+                                  <!-- Refused, semi-rudely -->
+                                </Option>
+                              </ConversationAction>
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                      </ConversationAction>
+                    </Option>
+                  </ConversationAction>
+                </Success>
+                <Failure>
+                  <CheckDataAction identifier="newiapetus_notrustcounter" condition="gte 20">
+                    <Success>
+                      <ConversationAction text="EventText.newiapetusevent_coalition.c8" ForceSay="true" speakertag="coalitionleader" waitforinteraction="false" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+                        <Option text="EventText.newiapetusevent_coalition.o8" ForceSay="true">
+                          <SetDataAction identifier="newiapetus_findterrorists_state" value="10" />
+                          <!-- Task can no longer be completed-->
+                          <ConversationAction text="EventText.newiapetusevent_coalition.o8.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player">
+                            <Option text="EventText.newiapetusevent_coalition.o8.c1.o1" ForceSay="true" endconversation="true">
+                              <GoTo name="endevent" />
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                      </ConversationAction>
+                    </Success>
+                  </CheckDataAction>
+                </Failure>
+              </CheckDataAction>
+            </Failure>
+          </CheckDataAction>
+          <ConversationAction text="EventText.newiapetusevent_coalition.c8" ForceSay="true" speakertag="coalitionleader" waitforinteraction="false" eventsprite="Coalition" targettag="invoker_player" InterruptedGotoLabel="eventstart">
+            <Option text="EventText.newiapetusevent_coalition.o6" ForceSay="true" endconversation="true" />
+          </ConversationAction>
+        </Success>
+      </CheckDataAction>
+      <Label name="debriefing" />
+      <CheckDataAction identifier="newiapetus_findterrorists_state" condition="eq 20">
+        <Success>
+          <ReputationAction targettype="Faction" identifier="coalition" increase="15" />
+          <ReputationAction targettype="Faction" identifier="separatists" increase="-10" />
+          <MoneyAction amount="2500" />
+          <TriggerEventAction identifier="newiapetus_arrestsuspect" />
+          <SetDataAction identifier="newiapetus_findterrorists_state" value="21" />
+          <!-- reward received, consequences handled -->
+          <ConversationAction text="EventText.newiapetusevent_coalition.c9" ForceSay="true" speakertag="coalitionleader" waitforinteraction="false" eventsprite="Coalition" targettag="invoker_player" EndEventIfInterrupted="false">
+            <Option text="EventText.newiapetusevent_coalition.o7" ForceSay="true">
+              <ConversationAction text="EventText.newiapetusevent_coalition.o7.c1" ForceSay="true" eventsprite="Coalition" targettag="invoker_player" EndEventIfInterrupted="false">
+                <Option text="EventText.newiapetusevent_coalition.o7.o1" ForceSay="true" endconversation="true"></Option>
+              </ConversationAction>
+            </Option>
+          </ConversationAction>
+          <SpawnAction itemidentifier="coalitionmedal" targetinventory="invoker_player" />
+        </Success>
+      </CheckDataAction>
+      <Label name="endevent" />
+      <CheckDataAction identifier="newiapetus_findterrorists_state" condition="lt 10">
+        <Success>
+          <WaitAction time="5" />
+          <GoTo name="eventstart" endconversation="true" />
+          <!-- Loop back if the event is not complete-->
+        </Success>
+      </CheckDataAction>
+      <OnRoundEndAction>
+        <CheckDataAction identifier="coalitionspecialhire1_spawned" condition="eq true">
+          <Success>
+            <!-- NPC was spawned this round, check if they're still alive -->
+            <CheckConditionalAction targettag="ignatiusmay" IsDead="false">
+              <Failure>
+                <!-- Dead or despawned: mark as dead so the event won't retrigger -->
+                <SetDataAction identifier="coalitionspecialhire1_dead" value="true" />
+              </Failure>
+            </CheckConditionalAction>
+          </Success>
+        </CheckDataAction>
+        <!-- Clear spawned flag so it doesn't carry over to the next round -->
+        <SetDataAction identifier="coalitionspecialhire1_spawned" value="false" />
+      </OnRoundEndAction>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="newiapetus_arrestsuspect" commonness="100">
+      <TagAction criteria="humanprefabidentifier:newiapetus_slumnpc_leader" tag="seperatistsuspect" />
+      <!-- Pick two random security for the arrest -->
+      <TagAction criteria="humanprefabidentifier:securitynpccoalition" tag="security1" chooserandom="true" />
+      <TagAction criteria="humanprefabidentifier:securitynpccoalition" tag="security2" chooserandom="true" ChooseRandomExcludingTag="security1" />
+      <TagAction criteria="eventtag:security1" tag="security" />
+      <TagAction criteria="eventtag:security2" tag="security" />
+      <TagAction criteria="itemtag:door" tag="door" />
+      <!-- Disappear the suspect! Arrest (handcuff), then have them move to the brig -->
+      <NPCFollowAction npctag="security" targettag="seperatistsuspect" follow="true" />
+      <TriggerAction target1tag="security" target2tag="seperatistsuspect" radius="300" waitforinteraction="false" />
+      <CombatAction combatmode="arrest" npctag="security" enemytag="seperatistsuspect" isinstigator="false" guardreaction="arrest" witnessreaction="none" AbandonOnReset="false" />
+      <Label name="waitforarrest" />
+      <CheckItemAction targettag="seperatistsuspect" ItemTags="handcuffs,handlocker" RequireEquipped="true">
+        <Failure>
+          <WaitAction time="2" />
+          <GoTo name="waitforarrest" />
+        </Failure>
+        <Success>
+          <WaitAction time="5" />
+          <TagAction criteria="itemtag:arrestlocation" submarinetype="Outpost" tag="brig" />
+          <NPCFollowAction npctag="security1" targettag="seperatistsuspect" follow="true" AbandonOnReset="false" /><!-- security1 follows seperatistsuspect -->
+          <NPCFollowAction npctag="seperatistsuspect" targettag="security2" follow="true" AbandonOnReset="false" Priority="100" /><!-- seperatistsuspect follows security2 -->
+          <WaitAction time="5" />
+          <NPCFollowAction npctag="security2" targettag="brig" follow="true" forcewalk="true" AbandonOnReset="false" /><!-- security2 goes to brig (with seperatistsuspect behind them). In theory security1 and security2 can be the same, which should not be an issue because this followaction is done last -->
+        </Success>
+      </CheckItemAction>
+
+      <Label name="unlockdoorsforseperatistsuspect" />
+      <ClearTagAction tag="opendoor" />
+      <WaitAction time="1" />
+      <TriggerAction target1tag="door" target2tag="seperatistsuspect" radius="175" waitforinteraction="false" ApplyToTarget1="opendoor" />
+      <StatusEffectAction targettag="opendoor">
+        <StatusEffect target="This" ShouldBeOpen="true" setvalue="true" />
+      </StatusEffectAction>
+      <GoTo name="unlockdoorsforseperatistsuspect" />
+      
+    </ScriptedEvent>
+    <!-- 
+    newiapetusevent_separatist Summary:
+    1. Find the slums, we spawn some 'downtrodden' NPCs there, to which the player can grumble or agree with (pro-Separatist), or where the player insults them 
+    2. <SetDataAction identifier="newiapetus_grumblecounter" operation="Add" value="1" /> goes up everytime you grumble/agree with the issues, if threshold is reached, player gets approached by separatist cell leader
+    3. <SetDataAction identifier="newiapetus_seperatistleaderfound" value="true" /> means the player could snitch on their suspect (even without definite proof)
+    4. If the player passes some reputation checks (gte 30 rep) this continues with the Tormsdale report
+
+    -->
+    <ScriptedEvent identifier="newiapetusevent_separatist" commonness="100">
+      <TagAction criteria="player" tag="player" />
+
+      <CheckDataAction identifier="newiapetus_separatistleaderkilled" condition="neq true">
+        <Success>
+          <CheckDataAction identifier="newiapetus_findterrorists_state" condition="lt 20">
+            <!-- Not arrested or killed -->
+            <Success>             
+              <!-- Check event hasn't been completed before.-->
+              <CheckDataAction identifier="newiapetus_grumblecounter" condition="lt 5">
+                <Success>
+                  <CheckDataAction identifier="newiapetus_grumblecounter" condition="lt 1">
+                    <Success>
+                      <!-- Avoid duplicating this for free crew members, the others are okay.-->
+                      <TriggerEventAction identifier="newiapetusevent_grumbler1" />
+                    </Success>
+                  </CheckDataAction>
+                  <TriggerEventAction identifier="newiapetusevent_grumbler2" />
+                  <TriggerEventAction identifier="newiapetusevent_grumbler3" />
+                  <TriggerEventAction identifier="newiapetusevent_grumbler4" />
+                  <TriggerEventAction identifier="newiapetusevent_grumbler5" />
+                  <CheckDataAction identifier="newiapetus_grumblecounter" condition="gt 0">
+                    <Success>
+                      <!-- Reset counters if the counter is above 0 but less than 5 -->
+                      <SetDataAction identifier="newiapetus_grumblecounter" value="1" />
+                      <SetDataAction identifier="newiapetus_notrustcounter" value="0" />
+                    </Success>
+                  </CheckDataAction>
+                </Success>
+              </CheckDataAction>
+              <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="newiapetus_slumnpc_leader" targettag="separatistcellleader" allowduplicates="false" spawnlocation="Outpost" spawnpointtag="separatistcellleader" />
+              <TriggerEventAction identifier="newiapetusevent_trackseparatistleaderkilled" />
+              <Label name="waitforresult" />
+              <CheckDataAction identifier="newiapetus_grumblecounter" condition="gte 3">
+                <Failure>
+                  <!-- Check if the notrustcounter is 4+ (which means it's no longer possible to get 3 or higher on the 'grumble counter') .. -->
+                  <CheckDataAction identifier="newiapetus_notrustcounter" condition="gte 4">
+                    <Success>
+                      <CheckDataAction identifier="newiapetus_notrustcounter" condition="lt 20">
+                        <Success>
+                          <TriggerAction target1tag="player" target2tag="separatistcellleader" applytotarget1="triggerer_player" radius="800" waitforinteraction="false" />
+                          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_separatist.failure" ForceSay="false" eventsprite="cleaner">
+                            <Option text="EventText.newiapetusevent_separatist.failurefinish" ForceSay="false" endconversation="true">
+                              <SetDataAction identifier="newiapetus_notrustcounter" value="20" /><!-- avoid repeating this -->
+                            </Option>
+                          </ConversationAction>
+                        </Success>
+                      </CheckDataAction>
+                    </Success>
+                  </CheckDataAction>
+                  <WaitAction time="3" />
+                  <GoTo name="waitforresult" />
+                </Failure>
+                <Success>
+                  <CheckDataAction identifier="newiapetus_separatistleaderkilled" condition="neq true">
+                    <!-- prevents conversation triggering when the sep leader is already dead -->
+                    <Success>
+                      <CheckDataAction identifier="newiapetus_seperatistleaderfound" condition="neq true">
+                        <!-- prevents conversation triggering when the sep leader was already found previously -->
+                        <Success>
+                          <Label name="meetleader" />
+                          <ClearTagAction tag="triggerer_player" />
+                          <NPCFollowAction npctag="separatistcellleader" targettag="player" follow="true" forcewalk="true" maxtargets="1" />
+                          <!-- They'd approach any / random player? Do we want to be specific somehow on whom they go to? -->
+                          <TriggerAction target1tag="player" target2tag="separatistcellleader" applytotarget1="triggerer_player" radius="150" waitforinteraction="false" />
+
+                          <ForceSayAction message="EventText.newiapetusevent_separatist.forcesaygreeting" TargetTag="separatistcellleader" />
+                          <WaitAction time="2" />
+                      
+                          <NPCWaitAction npctag="separatistcellleader" wait="true" />
+                          <ConversationAction targettag="triggerer_player" speakertag="separatistcellleader" ForceSay="true" text="EventText.newiapetusevent_separatist.c1" eventsprite="cleaner" InterruptedGotoLabel="meetleader">
+                            <Option text="EventText.newiapetusevent_separatist.o1" ForceSay="true">
+                              <ConversationAction targettag="triggerer_player" ForceSay="true" text="EventText.newiapetusevent_separatist.o1.c1" eventsprite="cleaner" InterruptedGotoLabel="meetleader">
+                                <Option text="EventText.newiapetusevent_separatist.o1.o1" ForceSay="true">
+                                  <ConversationAction targettag="triggerer_player" ForceSay="true" text="EventText.newiapetusevent_separatist.o1.o1.c1" eventsprite="cleaner" InterruptedGotoLabel="meetleader">
+                                    <Option text="EventText.newiapetusevent_separatist.o1.o1.o1" ForceSay="true">
+                                      <ConversationAction targettag="triggerer_player" ForceSay="true" text="EventText.newiapetusevent_separatist.o1.o1.o1.c1" eventsprite="cleaner" InterruptedGotoLabel="meetleader">
+                                        <Option text="EventText.newiapetusevent_separatist.o1.o1.o1.o1" ForceSay="true">
+                                          <SetDataAction identifier="newiapetus_separatistdistrustsplayer" value="true" />
+                                          <GoTo name="distrusted" endconversation="false" />
+                                        </Option>
+                                        <Option text="EventText.newiapetusevent_separatist.o1.o1.o1.o2" ForceSay="true">
+                                          <SetDataAction identifier="newiapetus_separatisttrustsplayer" value="true" />
+                                          <GoTo name="gainedtrust" endconversation="false" />
+                                        </Option>
+                                      </ConversationAction>
+                                    </Option>
+                                    <Option text="EventText.newiapetusevent_separatist.o1.o1.o2" ForceSay="true">
+                                      <SetDataAction identifier="newiapetus_separatisttrustsplayer" value="true" />
+                                      <GoTo name="gainedtrust" endconversation="false" />
+                                    </Option>
+                                    <Option text="EventText.newiapetusevent_separatist.o1.o1.o3" ForceSay="true">
+                                      <ConversationAction targettag="triggerer_player" ForceSay="true" text="EventText.newiapetusevent_separatist.o1.o1.o3.c1" eventsprite="cleaner" InterruptedGotoLabel="meetleader">
+                                        <Option text="EventText.newiapetusevent_separatist.o1.o1.o3.o1" ForceSay="true">
+                                          <SetDataAction identifier="newiapetus_separatistdistrustsplayer" value="true" />
+                                          <GoTo name="distrusted" endconversation="false" />
+                                        </Option>
+                                        <Option text="EventText.newiapetusevent_separatist.o1.o1.o3.o2" ForceSay="true">
+                                          <SetDataAction identifier="newiapetus_separatistdistrustsplayer" value="true" />
+                                          <GoTo name="distrusted" endconversation="false" />
+                                        </Option>
+                                        <Option text="EventText.newiapetusevent_separatist.o1.o1.o3.o3" ForceSay="true">
+                                          <SetDataAction identifier="newiapetus_separatisttrustsplayer" value="true" />
+                                          <GoTo name="gainedtrust" endconversation="false" />
+                                        </Option>
+                                      </ConversationAction>
+                                    </Option>
+                                  </ConversationAction>
+                                </Option>
+                              </ConversationAction>
+                            </Option>
+                          </ConversationAction>
+                        </Success>
+                      </CheckDataAction>
+                    </Success>
+                  </CheckDataAction>
+                </Success>
+              </CheckDataAction>
+              <Label name="gainedtrust" />
+              <!-- Go here if the player is sufficiently cautious -->
+              <CheckDataAction identifier="newiapetus_separatisttrustsplayer" condition="eq true">
+                <Success>
+                  <SetDataAction identifier="newiapetus_seperatistleaderfound" value="true" />
+                  <!-- At this point players can reasonably suspect the NPC as cell leader-->
+                  <ReputationAction targettype="Faction" identifier="separatists" increase="2" />
+                  <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_separatist.c2" speakertag="separatistcellleader" waitforinteraction="false" ForceSay="true" eventsprite="cleaner" InterruptedGotoLabel="waitfortormsdaleloop">
+                    <Option text="EventText.generic.walkaway" endconversation="true">
+                      <GoTo name="waitfortormsdaleloop" />
+                    </Option>
+                  </ConversationAction>
+                </Success>
+              </CheckDataAction>
+              <Label name="distrusted" />
+              <!-- Go here if the player is reckless and distrusted -->
+              <CheckDataAction identifier="newiapetus_separatistdistrustsplayer" condition="eq true">
+                <Success>
+                  <SetDataAction identifier="newiapetus_seperatistleaderfound" value="true" />
+                  <!-- The player either directly accused them or voiced some suspicions, so they get the option to voice their accusations also to the Coalition leadership -->
+                  <ReputationAction targettype="Faction" identifier="separatists" increase="-2" />
+                  <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_separatist.c3" speakertag="separatistcellleader" waitforinteraction="false" ForceSay="true" eventsprite="cleaner" InterruptedGotoLabel="waitfortormsdaleloop">
+                    <Option text="EventText.newiapetusevent_separatist.o2" ForceSay="false" endconversation="true">
+                      <GoTo name="waitfortormsdaleloop" />
+                    </Option>
+                  </ConversationAction>
+                </Success>
+              </CheckDataAction>
+              
+              <Label name="waitfortormsdaleloop" />
+              <!-- When stuff is all done, we simply check for player reputation with the Separatists. If it's high enough, they'll trust the player regardless. Loop in case player gets high enough reputation. -->
+              <CheckReputationAction targettype="faction" identifier="separatists" condition="gte 30">
+                <Failure>
+                  <WaitAction time="3" />
+                  <GoTo name="waitfortormsdaleloop" />
+                </Failure>
+                <Success>
+                  <CheckDataAction identifier="tormsdalereport" condition="eq 0">
+                    <Success>
+                      <!-- Reputation above 30 and Tormsdale report not started/done yet-->
+                      <ClearTagAction tag="invoker_player" />
+                      <ConversationAction text="EventText.missionevent_tormsdalereport.newiapetus" ForceSay="true" speakertag="separatistcellleader" InterruptedGotoLabel="waitfortormsdaleloop" eventsprite="Stuckinthemiddle1" invokertag="invoker_player">
+                        <Option text="EventText.generic.continue">
+                          <ConversationAction text="EventText.missionevent_tormsdalereport.newiapetus2" ForceSay="true" InterruptedGotoLabel="waitfortormsdaleloop" eventsprite="Stuckinthemiddle1" targettag="invoker_player">
+                            <Option text="EventText.missionevent_tormsdalereport.whosthat" ForceSay="true">
+                              <ConversationAction text="EventText.missionevent_tormsdalereport.whospetran" ForceSay="true" InterruptedGotoLabel="waitfortormsdaleloop" eventsprite="Stuckinthemiddle1" targettag="invoker_player">
+                                <Option text="EventText.missionevent_tormsdalereport.o1.o1" ForceSay="true">
+                                  <Goto name="givetormsdalemission" endconversation="false" />
+                                </Option>
+                              </ConversationAction>
+                            </Option>
+                            <Option text="EventText.missionevent.pleasecontinue" ForceSay="true">
+                              <Goto name="givetormsdalemission" endconversation="false" />
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                      </ConversationAction>
+                      <Label name="givetormsdalemission" />
+                      <ConversationAction text="EventText.missionevent_tormsdalereport.c1.c1" InterruptedGotoLabel="waitfortormsdaleloop" speakertag="separatistcellleader" waitforinteraction="false" ForceSay="true" eventsprite="Stuckinthemiddle1" targettag="invoker_player">
+                        <Option text="EventText.missionevent_tormsdalereport.c1.o1" ForceSay="true">
+                          <ConversationAction text="EventText.missionevent_tormsdalereport.c1.o1.c1" InterruptedGotoLabel="waitfortormsdaleloop" ForceSay="true" eventsprite="Separatists" targettag="invoker_player">
+                            <Option text="EventText.missionevent_tormsdalereport.c1.o1.o1" ForceSay="true">
+                              <ConversationAction text="EventText.missionevent_tormsdalereport.c1.o1.o1.c1" InterruptedGotoLabel="waitfortormsdaleloop" ForceSay="true" eventsprite="Separatists" targettag="invoker_player">
+                                <Option text="EventText.missionevent_tormsdalereport.c1.o1.o1.o1" ForceSay="true">
+                                  <ConversationAction text="EventText.missionevent_tormsdalereport.c1.o1.o1.o1.c1" InterruptedGotoLabel="waitfortormsdaleloop" ForceSay="true" eventsprite="Separatists" targettag="invoker_player">
+                                    <Option text="EventText.missionevent_tormsdalereport.c1.o1.o1.o1.o1" ForceSay="true">
+                                      <ConversationAction text="EventText.missionevent_tormsdalereport.c1.o1.o1.o1.o1.c1" InterruptedGotoLabel="waitfortormsdaleloop" ForceSay="true" eventsprite="Separatists" targettag="invoker_player">
+                                        <Option text="EventText.missionevent_tormsdalereport.c1.o1.o1.o1.o1.o1" ForceSay="true">
+                                          <ConversationAction text="EventText.missionevent_tormsdalereport.c1.o1.o1.o1.o1.o1.c1" endeventifinterrupted="false" ForceSay="true" eventsprite="Separatists" targettag="invoker_player" endconversation="true" />
+                                          <MissionAction missionidentifier="tormsdalereport" locationtype="City,Outpost,Military,Research,Mine" requiredfaction="coalition" minlocationdistance="2" CreateLocationIfNotFound="true" />
+                                          <SetDataAction identifier="tormsdalereport" value="1" />
+                                        </Option>
+                                      </ConversationAction>
+                                    </Option>
+                                  </ConversationAction>
+                                </Option>
+                              </ConversationAction>
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                      </ConversationAction>
+                    </Success>
+                  </CheckDataAction>
+                </Success>
+              </CheckReputationAction>
+            </Success>
+          </CheckDataAction>
+        </Success>
+      </CheckDataAction>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="newiapetusevent_trackseparatistleaderkilled" commonness="100">
+      <TagAction criteria="humanprefabidentifier:newiapetus_slumnpc_leader" tag="separatistleader" />
+      <Label name="checkleaderkilled" />
+      <CheckConditionalAction targettag="separatistleader">
+        <Conditional IsDead="False" />
+        <Success>
+          <WaitAction time="2" />
+          <GoTo name="checkleaderkilled" />
+        </Success>
+        <Failure>
+          <SetDataAction identifier="newiapetus_separatistleaderkilled" operation="set" value="true" />
+        </Failure>
+      </CheckConditionalAction>
+    </ScriptedEvent>
+    <!-- 'Grumbler' events, these are somewhat separate and the player simply needs to complete 3 of them across the outpost to trigger the 'separatistcellleader' NPC approaching a (random?) player -->
+    <ScriptedEvent identifier="newiapetusevent_grumbler1" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="newiapetus_slumnpc" targettag="slumnpc" allowduplicates="true" spawnlocation="Outpost" spawnpointtag="slums" />
+      <TriggerAction target1tag="player" target2tag="slumnpc" applytotarget1="triggerer_player" waitforinteraction="true" />
+      <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler1.c1" speakertag="slumnpc" waitforinteraction="false" ForceSay="true" eventsprite="MentalBreakdown">
+        <Option text="EventText.newiapetusevent_grumbler1.o1" ForceSay="true">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler1.o1.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.newiapetusevent_grumbler1.o1.o1" ForceSay="true">
+              <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler1.o1.o1.c1" ForceSay="true" eventsprite="MentalBreakdown">
+                <Option text="EventText.newiapetusevent_grumbler1.o1.o1.o1"  ForceSay="true" endconversation="true">
+                  <SetDataAction identifier="newiapetus_grumblecounter" operation="Add" value="1" />
+                  <ReputationAction targettype="Faction" identifier="coalition" increase="-3" />
+                  <NPCChangeTeamAction npctag="slumnpc" teamid="Team1" addtocrew="true" />
+                </Option>
+              </ConversationAction>
+            </Option>
+            <Option text="EventText.newiapetusevent_grumbler1.o1.o2"  ForceSay="true">
+              <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler1.o1.o2.c1" ForceSay="true" eventsprite="MentalBreakdown">
+                <Option text="EventText.generic.walkaway" endconversation="true">
+                  <SetDataAction identifier="newiapetus_grumblecounter" operation="Add" value="1" />
+                </Option>
+              </ConversationAction>
+            </Option>
+            <Option text="EventText.newiapetusevent_grumbler1.o1.o3"  ForceSay="true">
+              <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler1.o1.o3.c1" ForceSay="true" eventsprite="MentalBreakdown">
+                <Option text="EventText.generic.walkaway" endconversation="true">
+                  <SetDataAction identifier="newiapetus_notrustcounter" operation="Add" value="1" />
+                  <ReputationAction targettype="Faction" identifier="separatists" increase="-1" />
+                </Option>
+              </ConversationAction>
+            </Option>
+          </ConversationAction>
+        </Option>
+      </ConversationAction>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="newiapetusevent_grumbler2" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="newiapetus_slumnpc" targettag="slumnpc" allowduplicates="true" spawnlocation="Outpost" spawnpointtag="slums" />
+      <TriggerAction target1tag="player" target2tag="slumnpc" applytotarget1="triggerer_player" waitforinteraction="true" />
+      <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler2.c1" speakertag="slumnpc" waitforinteraction="false" ForceSay="true" eventsprite="MentalBreakdown">
+        <Option text="EventText.newiapetusevent_grumbler2.o1"  ForceSay="true">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler2.o1.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.generic.walkaway" endconversation="true">
+              <SetDataAction identifier="newiapetus_grumblecounter" operation="Add" value="1" />
+            </Option>
+          </ConversationAction>
+        </Option>
+        <Option text="EventText.newiapetusevent_grumbler2.o2">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler2.o2.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.generic.walkaway" endconversation="true">
+              <SetDataAction identifier="newiapetus_notrustcounter" operation="Add" value="1" />
+              <ReputationAction targettype="Faction" identifier="separatists" increase="-1" />
+            </Option>
+          </ConversationAction>
+        </Option>
+        <Option text="EventText.newiapetusevent_grumbler2.o3" ForceSay="true">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler2.o3.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.newiapetusevent_grumbler2.o3.o1" ForceSay="true" endconversation="true">
+              <SetDataAction identifier="newiapetus_notrustcounter" operation="Add" value="1" />
+            </Option>
+          </ConversationAction>
+        </Option>
+      </ConversationAction>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="newiapetusevent_grumbler3" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="newiapetus_slumnpc" targettag="slumnpc" allowduplicates="true" spawnlocation="Outpost" spawnpointtag="slums" />
+      <TriggerAction target1tag="player" target2tag="slumnpc" applytotarget1="triggerer_player" waitforinteraction="true" />
+      <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler3.c1" speakertag="slumnpc" waitforinteraction="false" ForceSay="true" eventsprite="MentalBreakdown">
+        <Option text="EventText.newiapetusevent_grumbler3.o1"  ForceSay="true">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler3.o1.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.newiapetusevent_grumbler3.o1.o1" ForceSay="true" endconversation="true">
+              <SetDataAction identifier="newiapetus_grumblecounter" operation="Add" value="1" />
+            </Option>
+            <Option text="EventText.newiapetusevent_grumbler3.o1.o2" ForceSay="true" endconversation="true" />
+          </ConversationAction>
+        </Option>
+        <Option text="EventText.newiapetusevent_grumbler3.o1.o2" ForceSay="true" endconversation="true" />
+      </ConversationAction>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="newiapetusevent_grumbler4" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="newiapetus_slumnpc" targettag="slumnpc" allowduplicates="true" spawnlocation="Outpost" spawnpointtag="slums" />
+      <TriggerAction target1tag="player" target2tag="slumnpc" applytotarget1="triggerer_player" waitforinteraction="true" />
+      <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler4.c1" speakertag="slumnpc" waitforinteraction="false" ForceSay="true" eventsprite="MentalBreakdown">
+        <Option text="EventText.newiapetusevent_grumbler4.o1" ForceSay="true">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler4.o1.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.generic.walkaway" endconversation="true">
+              <SetDataAction identifier="newiapetus_grumblecounter" operation="Add" value="1" />
+            </Option>
+          </ConversationAction>
+        </Option>
+        <Option text="EventText.newiapetusevent_grumbler4.o2" ForceSay="true">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler4.o2.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.generic.walkaway" endconversation="true">
+              <SetDataAction identifier="newiapetus_notrustcounter" operation="Add" value="1" />
+              <ReputationAction targettype="Faction" identifier="separatists" increase="-1" />
+            </Option>
+          </ConversationAction>
+        </Option>
+        <Option text="EventText.newiapetusevent_grumbler4.o3" ForceSay="true">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler4.o3.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.newiapetusevent_grumbler4.o3.o1" ForceSay="true" endconversation="true">
+              <SetDataAction identifier="newiapetus_notrustcounter" operation="Add" value="1" />
+            </Option>
+          </ConversationAction>
+        </Option>
+      </ConversationAction>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="newiapetusevent_grumbler5" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <SpawnAction npcsetidentifier="customnpcs1" npcidentifier="newiapetus_slumnpc" targettag="slumnpc" allowduplicates="true" spawnlocation="Outpost" spawnpointtag="slums" />
+      <TriggerAction target1tag="player" target2tag="slumnpc" applytotarget1="triggerer_player" waitforinteraction="true" />
+      <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler5.c1" speakertag="slumnpc" waitforinteraction="false" ForceSay="true" eventsprite="MentalBreakdown">
+        <Option text="EventText.newiapetusevent_grumbler5.o1" ForceSay="true">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler5.o1.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.newiapetusevent_grumbler5.o1.o1" ForceSay="true">
+              <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler5.o1.o1.c1" ForceSay="true" eventsprite="MentalBreakdown">
+                <Option text="EventText.newiapetusevent_grumbler5.o1.o1.o1" ForceSay="true">
+                  <CheckMoneyAction Amount="100">
+                    <Success>
+                      <MoneyAction amount="-100" />
+                      <SpawnAction itemidentifier="antidama1" targetinventory="triggerer_player" />
+                      <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler5.o1.o1.o1.c1" speakertag="slumnpc" waitforinteraction="false" ForceSay="true" eventsprite="MentalBreakdown">
+                        <Option text="EventText.newiapetusevent_grumbler5.o1.o1.o1.o1" ForceSay="true" endconversation="true">
+                          <SetDataAction identifier="newiapetus_grumblecounter" operation="Add" value="1" />
+                        </Option>
+                      </ConversationAction>
+                    </Success>
+                    <Failure>
+                      <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler5.o1.o1.o1.c2" speakertag="slumnpc" waitforinteraction="false" ForceSay="true" eventsprite="MentalBreakdown">
+                        <Option text="EventText.newiapetusevent_grumbler5.o1.o1.o1.o2" ForceSay="true" endconversation="true">
+                          <SetDataAction identifier="newiapetus_grumblecounter" operation="Add" value="1" />
+                          <!-- You tried your best -->
+                        </Option>
+                      </ConversationAction>
+                    </Failure>
+                  </CheckMoneyAction>
+                </Option>
+                <Option text="EventText.newiapetusevent_grumbler5.o1.o1.o2" ForceSay="true" endconversation="true">
+                  <SetDataAction identifier="newiapetus_notrustcounter" operation="Add" value="1" />
+                </Option>
+              </ConversationAction>
+            </Option>
+            <Option text="EventText.newiapetusevent_grumbler5.o1.o1.o2" ForceSay="true" endconversation="true">
+              <SetDataAction identifier="newiapetus_notrustcounter" operation="Add" value="1" />
+            </Option>
+          </ConversationAction>
+        </Option>
+        <Option text="EventText.newiapetusevent_grumbler5.o2">
+          <ConversationAction targettag="triggerer_player" text="EventText.newiapetusevent_grumbler5.o2.c1" ForceSay="true" eventsprite="MentalBreakdown">
+            <Option text="EventText.newiapetusevent_grumbler5.o2.o1" ForceSay="false" endconversation="true">
+              <SetDataAction identifier="newiapetus_notrustcounter" operation="Add" value="1" />
+              <ReputationAction targettype="Faction" identifier="separatists" increase="-1" />
+              <SpawnAction itemidentifier="antidama1" targetinventory="triggerer_player" />
+            </Option>
+          </ConversationAction>
+        </Option>
+        <Option text="EventText.generic.walkaway" endconversation="true">
+          <SetDataAction identifier="newiapetus_notrustcounter" operation="Add" value="1" />
+        </Option>
+      </ConversationAction>
+    </ScriptedEvent>
+    
+    <!-- Coalition's Public Education Program -->
+    <!--
+    Summary:
+    1. Random guy in the docking module tells player about the Coalition's Public Education Program, 300 mks
+    2. Simply following the convo gives a goto mission with minor (300mk) reward
+    -->
+    <ScriptedEvent identifier="uusiturcu_educationalprogram" commonness="100">
+      <CheckDataAction identifier="educationalprogram_state" condition="lt 1">
+        <Success>
+          <TagAction criteria="player" tag="player" />
+          <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="commoner" targettag="educationadvertiser" spawnlocation="Outpost" targetmoduletags="airlock,cityairlock" SpawnPointType="Human" offset="70" />
+
+          <WaitAction time="3" />
+          <NPCWaitAction npctag="educationadvertiser" wait="true" AbandonOnReset="false" />
+          <Label name="beginning" />
+          <ClearTagAction tag="triggerer_player" />
+
+          <WaitAction time="2" />
+          <ForceSayAction message="EventText.uusiturcu_educationalprogram.forcesayadvertising" TargetTag="educationadvertiser" />
+          
+          <ConversationAction text="EventText.uusiturcu_educationalprogram.c1" ForceSay="true" speakertag="educationadvertiser" invokertag="triggerer_player" eventsprite="MysteryMan" InterruptedGotoLabel="beginning">
+            <Option text="EventText.uusiturcu_educationalprogram.o1" ForceSay="true">
+              <ConversationAction text="EventText.uusiturcu_educationalprogram.o1.c1" ForceSay="true" targettag="triggerer_player" eventsprite="MysteryMan" InterruptedGotoLabel="beginning">
+                <Option text="EventText.uusiturcu_educationalprogram.o1.o1" ForceSay="true">
+                  <ConversationAction text="EventText.uusiturcu_educationalprogram.o1.o1.c1" ForceSay="true" targettag="triggerer_player" eventsprite="MysteryMan" InterruptedGotoLabel="beginning">
+                    <Option text="EventText.uusiturcu_educationalprogram.o1.o1.o1" ForceSay="true" endconversation="true">
+                      <Goto name="complete"/>
+                    </Option>
+                    <Option text="EventText.uusiturcu_educationalprogram.o1.o1.o2" ForceSay="true" endconversation="true">
+                      <Goto name="complete"/>
+                    </Option>
+                  </ConversationAction>
+                </Option>
+              </ConversationAction>
+            </Option>
+          </ConversationAction>
+
+          <Label name="complete" />
+          <SetDataAction identifier="educationalprogram_state" value="1" /><!-- Avoid repeating -->
+
+          <NPCWaitAction npctag="educationadvertiser" wait="false" />
+          <MissionAction missionidentifier="goto_uusiturcu" locationtype="uusi-turcu" />
+        </Success>
+      </CheckDataAction>
+    </ScriptedEvent>
+  </EventPrefabs>  
+</Randomevents>
