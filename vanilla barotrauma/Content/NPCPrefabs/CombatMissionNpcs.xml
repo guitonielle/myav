@@ -1,0 +1,854 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<npcsets>
+
+  <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+  <!--                     Combat Mission Separatist NPCs                        -->
+  <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+  <npcset identifier="combatmissionseparatistnpcs">
+    <npc identifier="separatistcaptain" job="captain" moduleflags="none" behavior="Patrol" aimspeed="0.8" aimaccuracy="0.3">
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true" showpreview="false" />
+        <Item identifier="captainsseparatistcap2" equip="true" />
+        <Item identifier="captainseparatistsuniform3" equip="true" outfit="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="revolver" equip="false">
+          <Item identifier="revolverround" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="captainspipe" equip="false" />
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistcaptainlord" job="captain" moduleflags="none" behavior="Patrol" healthmultiplier="1.2" aimspeed="0.8" aimaccuracy="0.7">
+      <ItemSet commonness="2">
+        <Item identifier="idcard" equip="true" showpreview="false" />
+        <Item identifier="captainsseparatistcap1" equip="true" />
+        <Item identifier="captainseparatistsuniform2" equip="true" outfit="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="shotgununique">
+          <Item identifier="shotgunshell" amount="2" infinite="true" />
+        </Item>
+        <Item identifier="shotgunshell" amount="2" />
+        <Item identifier="captainspipe" equip="false" />
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true" showpreview="false" />
+        <Item identifier="captainsseparatistcap1" equip="true" />
+        <Item identifier="captainseparatistsuniform2" equip="true" outfit="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="scrapcannon">
+          <Item identifier="batterycell" amount="1" infinite="true" />
+          <Item identifier="iron" amount="12" infinite="true" />
+        </Item>
+        <Item identifier="shotgunshell" amount="2" />
+        <Item identifier="captainspipe" equip="false" />
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistsecurityrecruit" job="securityofficer" spawnpointtags="security" behavior="Patrol" aimspeed="0.8" aimaccuracy="0.4">
+      <ItemSet commonness="1">
+        <Item identifier="securityseparatistsuniform1" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="machinepistol">
+          <Item identifier="smgmagazine" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" />
+        <Item identifier="molotovcoctail" />
+        <Item identifier="piratebandana" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.5">
+        <Item identifier="securityseparatistsuniform2" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="harpoongun">
+          <Item identifier="spear" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" />
+        <Item identifier="molotovcoctail" />
+        <Item identifier="piratebandana" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistsecuritygunner" job="securityofficer" spawnpointtags="security" behavior="Patrol" aimspeed="0.8" aimaccuracy="0.6">
+      <ItemSet>
+        <Item identifier="securityseparatistsuniform3" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="machinepistol">
+          <Item identifier="smgmagazine" infinite="true" />
+        </Item>
+        <Item identifier="machinepistol">
+          <Item identifier="smgmagazine" infinite="true" />
+        </Item>
+        <Item identifier="smgmagazine" />
+        <Item identifier="molotovcoctail" />
+        <Item identifier="divingknife" />
+        <Item identifier="ballistichelmet2" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistsecuritybrute" job="securityofficer" spawnpointtags="security" behavior="Patrol" healthmultiplier="1.1" aimspeed="0.9" aimaccuracy="0.7">
+      <ItemSet commonness="1">
+        <Item identifier="securityseparatistsuniform1" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <!-- TODO new weapon for more 'separatist identity' here -->
+        <Item identifier="shotgun">
+          <Item identifier="shotgunshell" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" />
+        <Item identifier="piratebodyarmor" equip="true" />
+        <Item identifier="piratebandana" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.5">
+        <Item identifier="securityseparatistsuniform2" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <!-- TODO new weapon for more 'separatist identity' here -->
+        <Item identifier="shotgun">
+          <Item identifier="shotgunshell" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" />
+        <Item identifier="piratebodyarmor" equip="true" />
+        <Item identifier="piratebandana" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistsecurityelite" job="securityofficer" spawnpointtags="security" behavior="Patrol" healthmultiplier="1.1" aimspeed="1.0" aimaccuracy="0.8">
+      <ItemSet commonness="1">
+        <Item identifier="securityseparatistsuniform3" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="scrapcannon">
+          <Item identifier="batterycell" amount="1" infinite="true" />
+          <Item identifier="iron" amount="12" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" />
+        <Item identifier="piratebodyarmor" equip="true" />
+        <Item identifier="piratehelmet" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.3">
+        <Item identifier="securityseparatistsuniform2" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="grenadelauncher">
+          <Item identifier="40mmgrenade" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" />
+        <Item identifier="piratebodyarmor" equip="true" />
+        <Item identifier="piratehelmet" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistengineerrecruit" job="engineer" commonness="1" behavior="Patrol" aimspeed="0.5" aimaccuracy="0.3">
+      <ItemSet>
+        <Item identifier="engineerseparatistsuniform1" equip="true" />
+        <Item identifier="piratebandana" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="wrench" equip="true" />
+        <Item identifier="screwdriver" equip="true" />
+        <Item identifier="crowbar" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+        <Item identifier="fuelrod" infinite="true"/>
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistengineerveteran" job="engineer" behavior="Patrol" aimspeed="0.8" aimaccuracy="0.6">
+      <ItemSet>
+        <Item identifier="engineerseparatistsuniform2" equip="true" />
+        <Item identifier="piratebandana" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="wrench" equip="true" />
+        <Item identifier="screwdriver" equip="true" />
+        <Item identifier="crowbar" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+        <Item identifier="fuelrod" infinite="true"/>
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistmechanicrecruit" job="mechanic" aimspeed="0.5" aimaccuracy="0.3">
+      <ItemSet>
+        <Item identifier="mechanicseparatistsuniform1" equip="true" />
+        <Item identifier="baseballcap" equip="true"/>
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="wrench" equip="true" />
+        <Item identifier="screwdriver" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistmechanicveteran" job="mechanic" aimspeed="0.8" aimaccuracy="0.6">
+      <ItemSet>
+        <Item identifier="mechanicseparatistsuniform2" equip="true" />
+        <Item identifier="baseballcap" equip="true"/>
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="wrench" equip="true" />
+        <Item identifier="screwdriver" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistmedicaldoctorrecruit" job="medicaldoctor" aimspeed="0.5" aimaccuracy="0.3">
+      <ItemSet>
+        <Item identifier="medicseparatistsuniform2" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="antibleeding1" amount="4" />
+        <Item identifier="antibloodloss1" amount="4" />
+        <Item identifier="antidama1" amount="4" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="separatistmedicaldoctorveteran" job="medicaldoctor" aimspeed="0.8" aimaccuracy="0.6">
+      <ItemSet>
+        <Item identifier="medicseparatistsuniform1" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="revolver" equip="false">
+          <Item identifier="revolverround" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="antibleeding2" amount="4" />
+        <Item identifier="antibloodloss2" amount="4" />
+        <Item identifier="antidama2" amount="4" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+  </npcset>
+
+  <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+  <!--                     Combat Mission Coalition NPCs                        -->
+  <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+  <npcset identifier="combatmissioncoalitionnpcs">
+    <npc identifier="coalitioncaptain" job="captain" moduleflags="none" behavior="Patrol" aimspeed="0.8" aimaccuracy="0.3">
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true" showpreview="false" />
+        <Item identifier="captainscap1" equip="true"/>
+        <Item identifier="captainsuniform1" equip="true"/>
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="revolver" equip="false">
+          <Item identifier="revolverround" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="captainspipe" equip="false" />
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitioncaptainlord" job="captain" moduleflags="none" behavior="Patrol" healthmultiplier="1.2" aimspeed="0.8" aimaccuracy="0.7">
+      <ItemSet commonness="2">
+        <Item identifier="idcard" equip="true" showpreview="false" />
+        <Item identifier="captainscap3" equip="true"/>
+        <Item identifier="captainsuniform3" equip="true"/>
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="shotgun">
+          <Item identifier="shotgunshell" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="captainspipe" equip="false" />
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true" showpreview="false" />
+        <Item identifier="captainscap3" equip="true"/>
+        <Item identifier="captainsuniform3" equip="true"/>
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="handcannon">
+          <Item identifier="handcannonround" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="captainspipe" equip="false" />
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionsecurityrecruit" job="securityofficer" spawnpointtags="security" behavior="Patrol" aimspeed="0.8" aimaccuracy="0.4">
+      <ItemSet commonness="1">
+        <Item identifier="securitypatrolclothes" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="rifle">
+          <Item identifier="riflebullet" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" />
+        <Item identifier="ballistichelmet1" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.5">
+        <Item identifier="securitypatrolclothes" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="rifle">
+          <Item identifier="riflebullet" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="stungrenade" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionsecuritygunner" job="securityofficer" spawnpointtags="security" behavior="Patrol" aimspeed="0.8" aimaccuracy="0.6">
+      <ItemSet>
+        <Item identifier="securityuniform3" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="rifle">
+          <Item identifier="riflebullet" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" />
+        <Item identifier="stungrenade" />
+        <Item identifier="ballistichelmet2" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionsecuritybrute" job="securityofficer" spawnpointtags="security" behavior="Patrol" healthmultiplier="1.1" aimspeed="0.9" aimaccuracy="0.7">
+      <ItemSet commonness="1">
+        <Item identifier="securityuniform1" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="shotgun">
+          <Item identifier="shotgunshell" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" />
+        <Item identifier="stungrenade" amount="2" />
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="ballistichelmet3" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.5">
+        <Item identifier="securityuniform3" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="smg">
+          <Item identifier="smgmagazine" infinite="true" />
+        </Item>
+        <Item identifier="smgmagazine" />
+        <Item identifier="divingknife" />
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="ballistichelmet1" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionsecurityelite" job="securityofficer" spawnpointtags="security" behavior="Patrol" healthmultiplier="1.1" aimspeed="1.0" aimaccuracy="0.8">
+      <ItemSet commonness="1">
+        <Item identifier="securityuniform1" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="smg">
+          <Item identifier="smgmagazine" infinite="true" />
+        </Item>
+        <Item identifier="smgmagazine" />
+        <Item identifier="smgmagazine" />
+        <Item identifier="divingknife" />
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="ballistichelmet1" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.3">
+        <Item identifier="securityuniform1" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="assaultrifle">
+          <Item identifier="assaultriflemagazine" infinite="true" />
+        </Item>
+        <Item identifier="assaultriflemagazine" />
+        <Item identifier="divingknife" />
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="ballistichelmet3" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionengineerrecruit" job="engineer" commonness="1" behavior="Patrol" aimspeed="0.5" aimaccuracy="0.3">
+      <ItemSet>
+        <Item identifier="orangejumpsuit1" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="wrench" equip="true" />
+        <Item identifier="screwdriver" equip="true" />
+        <Item identifier="crowbar" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="fuelrod" infinite="true"/>
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionengineerveteran" job="engineer" behavior="Patrol" aimspeed="0.8" aimaccuracy="0.6">
+      <ItemSet>
+        <Item identifier="orangejumpsuit2" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="wrench" equip="true" />
+        <Item identifier="screwdriver" equip="true" />
+        <Item identifier="crowbar" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="fuelrod" infinite="true"/>
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionmechanicrecruit" job="mechanic" aimspeed="0.5" aimaccuracy="0.3">
+      <ItemSet>
+        <Item identifier="bluejumpsuit2" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="baseballcap" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="wrench" equip="true" />
+        <Item identifier="screwdriver" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionmechanicveteran" job="mechanic" aimspeed="0.8" aimaccuracy="0.6">
+      <ItemSet>
+        <Item identifier="bluejumpsuit1" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="baseballcap" equip="true" />
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="wrench" equip="true" />
+        <Item identifier="screwdriver" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionmedicaldoctorrecruit" job="medicaldoctor" aimspeed="0.5" aimaccuracy="0.3">
+      <ItemSet>
+        <Item identifier="doctorsuniform2" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="antibleeding1" amount="4" />
+        <Item identifier="antibloodloss1" amount="4" />
+        <Item identifier="antidama1" amount="4" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="coalitionmedicaldoctorveteran" job="medicaldoctor" aimspeed="0.8" aimaccuracy="0.6">
+      <ItemSet>
+        <Item identifier="doctorsuniform1" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="revolver" equip="false">
+          <Item identifier="revolverround" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="antibleeding2" amount="4" />
+        <Item identifier="antibloodloss2" amount="4" />
+        <Item identifier="antidama2" amount="4" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+  </npcset>
+
+  <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+  <!--                     Combat Mission Pirate NPCs                        -->
+  <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+  <npcset identifier="combatmissionpiratenpcs">
+    <npc identifier="piratemechanic" tags="pirate" job="mechanic" aimspeed="0.5" aimaccuracy="0.3">
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes1" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="wrench"/>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="toolbelt" equip="true"/>
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes1" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="toolbelt" equip="true"/>
+        <Item identifier="revolver">
+          <Item identifier="revolverround" amount="6" infinite="true"/>
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes2" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="baseballcap" equip="true"/>
+        <Item identifier="crowbar" equip="false"/>
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes2" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="crowbar"/>
+        <Item identifier="toolbelt" equip="true"/>
+        <Item identifier="revolver">
+          <Item identifier="revolverround" amount="6" infinite="true" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="pirateengineer" tags="pirate" job="engineer" aimspeed="0.5" aimaccuracy="0.3">
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes1" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="wrench"/>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="toolbelt" equip="true"/>
+        <Item identifier="fuelrod" infinite="true"/>
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes1" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="toolbelt" equip="true"/>
+        <Item identifier="revolver">
+          <Item identifier="revolverround" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="fuelrod" infinite="true"/>
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes2" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="baseballcap" equip="true"/>
+        <Item identifier="crowbar" equip="false"/>
+        <Item identifier="fuelrod" infinite="true"/>
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes2" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="crowbar"/>
+        <Item identifier="toolbelt" equip="true"/>
+        <Item identifier="revolver">
+          <Item identifier="revolverround" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="fuelrod" infinite="true"/>
+      </ItemSet>
+    </npc>
+    <npc identifier="piratemedic" tags="pirate" job="medicaldoctor" aimspeed="0.8" aimaccuracy="0.6">
+      <ItemSet>
+        <Item identifier="medicseparatistsuniform1" equip="true" />
+        <Item identifier="headset" equip="true" showpreview="false"/>
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="revolver" equip="false">
+          <Item identifier="revolverround" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="antibleeding2" amount="4" />
+        <Item identifier="antibloodloss2" amount="4" />
+        <Item identifier="antidama2" amount="4" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="piratesecurity" tags="pirate" job="securityofficer" spawnpointtags="security" behavior="Patrol" healthmultiplier="1.1" aimspeed="0.9" aimaccuracy="0.7">
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="piratehelmet" equip="true" />
+        <Item identifier="banditclothes1" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="machinepistol" equip="true">
+          <Item identifier="smgmagazine" infinite="true"/>
+        </Item>
+        <Item identifier="toolbelt" equip="true"/>
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="piratehelmet" equip="true" />
+        <Item identifier="banditclothes2" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+        <Item identifier="shotgun">
+          <Item identifier="shotgunshell" amount="6" infinite="true" />
+        </Item>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="toolbelt" equip="true"/>
+        <Item identifier="revolver">
+          <Item identifier="revolverround" amount="6"/>
+        </Item>
+      </ItemSet>
+    </npc>
+
+    <npc identifier="piratesecurity_heavy" job="securityofficer" spawnpointtags="security" behavior="Patrol" healthmultiplier="1.1" aimspeed="0.9" aimaccuracy="0.9">
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes1" equip="true"/>
+        <Item identifier="piratebodyarmor" equip="true" />
+        <Item identifier="piratehelmet" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="smgmagazine" amount="1" infinite="true" />
+        <Item identifier="machinepistol" equip="true">
+          <Item identifier="smgmagazine"/>
+        </Item>
+        <Item identifier="machinepistol" equip="true">
+          <Item identifier="smgmagazine"/>
+        </Item>
+        <Item identifier="toolbelt" equip="true"/>
+      </ItemSet>
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="banditclothes2" equip="true"/>
+        <Item identifier="piratebodyarmor" equip="true" />
+        <Item identifier="piratehelmet" equip="true" />
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="toolbelt" equip="true"/>
+        <Item identifier="revolverround" amount="6"/>
+        <Item identifier="revolver" equip="true">
+          <Item identifier="revolverround" amount="6"/>
+        </Item>
+        <Item identifier="revolver" equip="true">
+          <Item identifier="revolverround" amount="6"/>
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="piratecaptain" tags="pirate" job="captain" moduleflags="none" behavior="Patrol" aimspeed="0.8" aimaccuracy="0.3">
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="captainsuniform3" equip="true"/>
+        <Item identifier="piratecaptainhat" equip="true"/>
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="steroids"/>
+        <Item identifier="steroids"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" />
+        </Item>
+        <Item identifier="shotgun">
+          <Item identifier="shotgunshell" amount="6"/>
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.5">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="wrench"/>
+        <Item identifier="captainsuniform1" equip="true"/>
+        <Item identifier="piratecaptainhat" equip="true"/>
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="steroids"/>
+        <Item identifier="steroids"/>
+        <Item identifier="toolbelt" equip="true"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="smg">
+          <Item identifier="smgmagazine" infinite="true"/>
+        </Item>
+      </ItemSet>
+    </npc>
+    <npc identifier="piratecaptain_heavy" tags="pirate" job="captain" moduleflags="none" behavior="Patrol" healthmultiplier="1.2" aimspeed="0.8" aimaccuracy="0.7">
+      <ItemSet commonness="0.8">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="captainsuniform1" equip="true"/>
+        <Item identifier="piratecaptainhat" equip="true"/>
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="steroids"/>
+        <Item identifier="steroids"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="shotgun">
+          <Item identifier="shotgunshell" amount="6" infinite="true"/>
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.5">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="wrench"/>
+        <Item identifier="captainsuniform3" equip="true"/>
+        <Item identifier="piratecaptainhat" equip="true"/>
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="steroids"/>
+        <Item identifier="steroids"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="smg">
+          <Item identifier="smgmagazine" infinite="true"/>
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.2">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="captainsuniform1" equip="true"/>
+        <Item identifier="piratecaptainhat" equip="true"/>
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="steroids"/>
+        <Item identifier="steroids"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true" />
+        </Item>
+        <Item identifier="shotgununique">
+          <Item identifier="shotgunshell" amount="6" infinite="true"/>
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.2">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="captainsuniform3" equip="true"/>
+        <Item identifier="piratecaptainhat" equip="true"/>
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="steroids"/>
+        <Item identifier="steroids"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="weldingtool">
+          <Item identifier="weldingfueltank" infinite="true"/>
+        </Item>
+        <Item identifier="smgunique">
+          <Item identifier="smgmagazine" infinite="true"/>
+        </Item>
+      </ItemSet>
+      <ItemSet commonness="0.2">
+        <Item identifier="idcard" equip="true"/>
+        <Item identifier="divingknife" equip="false"/>
+        <Item identifier="captainsuniform3" equip="true"/>
+        <Item identifier="piratecaptainhat" equip="true"/>
+        <Item identifier="bodyarmor" equip="true"/>
+        <Item identifier="steroids"/>
+        <Item identifier="steroids"/>
+        <Item identifier="divingmask">
+          <Item identifier="oxygentank" />
+        </Item>
+        <Item identifier="flamer">
+          <Item identifier="weldingfueltank" infinite="true"/>
+        </Item>
+      </ItemSet>
+    </npc>
+  </npcset> 
+</npcsets>
