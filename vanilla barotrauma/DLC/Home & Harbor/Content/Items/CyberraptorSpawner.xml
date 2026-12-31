@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Items>
   <!-- This is the item we normally spawn in-game. Doesn't work when placed in the sub editor, because the OnSpawn effect doesn't trigger. -->
   <Item name="" identifier="cyberraptorspawner" hideinmenus="true" category="Machine" >
